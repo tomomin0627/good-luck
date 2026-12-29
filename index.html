@@ -647,6 +647,160 @@
     .pro-mode #openPatBtn:hover {
       background: #b91c1c;
     }
+
+    /* ================= スマホ幅専用（639px以下）：背景＆ぼかしOFF軽量化＋余白引き締め ================= */
+    @media (max-width: 639px) {
+      /* 背景SVG・前景木の葉・Proゲートを非表示にして描画負荷をゼロ化 */
+      .turf-scene-bg,
+      .turf-wind-overlay,
+      .pro-gate-bg,
+      body.pro-body .pro-gate-bg {
+        display: none !important;
+      }
+
+      /* 背景を軽量なシンプルグラデーションのみに切替・画面外周余白を圧縮 */
+      body {
+        background: linear-gradient(180deg, #3ea1e3 0%, #6ec0f0 32%, #8dd170 74%, #579e40 100%);
+        padding: 6px 6px 14px !important;
+      }
+
+      body.pro-body {
+        background: linear-gradient(180deg, #070709 0%, #1b070b 55%, #070405 100%);
+      }
+
+      /* すりガラス（backdrop-filter）をオフにしてくっきりした半透明〜ベタ塗りに切替 */
+      .app-shell {
+        background: rgba(242, 250, 245, 0.95);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 20px rgba(10, 56, 38, 0.16);
+      }
+
+      .app-header {
+        background: linear-gradient(135deg, #0e7045 0%, #229e62 100%);
+      }
+
+      .horseshoe-u {
+        filter: none;
+      }
+
+      .section-card {
+        background: #f6fbf8;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 3px 10px rgba(12, 64, 42, 0.08);
+      }
+
+      .inner-white-box {
+        background: #ffffff;
+      }
+
+      .pro-mode.app-shell {
+        background: #0f1115;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52);
+      }
+
+      .pro-mode .app-header {
+        background: linear-gradient(135deg, #1b070a 0%, #520d17 100%);
+      }
+
+      .pro-mode .section-card {
+        background: #171a20;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+      }
+
+      .pro-mode .inner-white-box {
+        background: #1e222b;
+      }
+
+      /* スマホで見やすく余白・カード高さを引き締め（PC版には一切影響なし） */
+      #appShell {
+        border-radius: 20px;
+      }
+
+      #appShell .app-header {
+        padding: 10px 14px;
+      }
+
+      #appShell .brand-title {
+        font-size: 1.375rem;
+      }
+
+      #appShell main {
+        padding: 8px;
+      }
+
+      #appShell main > * + * {
+        margin-top: 10px;
+      }
+
+      #appShell .section-card > .card-header {
+        padding: 9px 12px;
+      }
+
+      #appShell .section-card > div:nth-child(2) {
+        padding: 9px;
+      }
+
+      #appShell .section-card > div:nth-child(2) > * + * {
+        margin-top: 9px;
+      }
+
+      #appShell div.inner-white-box:not(.ticket-memo-row) {
+        padding: 10px 11px;
+      }
+
+      #appShell div.inner-white-box:not(.ticket-memo-row) > * + * {
+        margin-top: 8px;
+      }
+
+      #appShell .quick-count-btn {
+        padding: 6px 4px;
+      }
+
+      #appShell .mode-tab-btn {
+        padding: 8px 4px;
+      }
+
+      #appShell #betCardsContainer > * + * {
+        margin-top: 7px;
+      }
+
+      #appShell .bet-swipe-wrap,
+      #appShell .bet-swipe-bg,
+      #appShell .bet-card {
+        border-radius: 13px;
+      }
+
+      #appShell .bet-card {
+        padding: 8px 10px;
+      }
+
+      #appShell .bet-bar {
+        width: 5px;
+        height: 30px;
+      }
+
+      #appShell .bet-card > div:nth-child(2) {
+        gap: 6px;
+      }
+
+      #appShell .step-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 18px;
+      }
+
+      #appShell .generate-main-btn {
+        min-height: 46px;
+        padding: 3px 5px;
+      }
+    }
   </style>
 </head>
 <body class="py-3 px-2.5 sm:py-6 sm:px-4 flex justify-center items-start">
