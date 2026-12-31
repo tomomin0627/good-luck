@@ -38,7 +38,7 @@
       overflow-x: hidden;
     }
 
-    /* 通常モード専用：青空と芝コースのドラマチック背景シーン */
+    /* 通常モード専用：青空と芝コースのドラマチック背景シーン（PC版そのまま） */
     .turf-scene-bg {
       position: fixed;
       inset: 0;
@@ -62,7 +62,7 @@
       overflow: hidden;
     }
 
-    /* Proモード専用：赤ワイヤーフレームのスターティングゲート背景（ほんの少しボケ＋ちょい暗め） */
+    /* Proモード専用：赤ワイヤーフレームのスターティングゲート背景 */
     .pro-gate-bg {
       display: none;
       position: fixed;
@@ -110,7 +110,7 @@
       filter: blur(6px);
     }
 
-    /* 外枠シェル（通常時は背景の青空・雲・芝が爽快に透けるフロストガラス） */
+    /* 外枠シェル（PC版：すりガラス仕様を維持） */
     .app-shell {
       position: relative;
       z-index: 10;
@@ -127,7 +127,7 @@
       border-bottom: 1.5px solid rgba(255, 224, 115, 0.72);
     }
 
-    /* タイトル「Good Luck」の蹄鉄Uロゴ（他文字と同一サイズ・太さ・存在感に調整） */
+    /* タイトル「Good Luck」の蹄鉄Uロゴ */
     .brand-title {
       display: inline-flex;
       align-items: baseline;
@@ -149,7 +149,25 @@
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
     }
 
-    /* メインカード（明るさと視認性を両立した半透明ホワイト） */
+    /* ヘッダー右上の1月限定「新年占い」ピルボタン */
+    .newyear-header-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #b45309 100%);
+      color: #fef3c7;
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 2px 10px rgba(185, 28, 28, 0.38);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .newyear-header-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .newyear-header-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* メインカード */
     .section-card {
       background: var(--card-glass);
       backdrop-filter: blur(14px);
@@ -170,7 +188,7 @@
       border: 1px solid #d9ebe1;
     }
 
-    /* Proモード切替ピルボタン（カードヘッダー右上） */
+    /* Proモード切替ピルボタン */
     .pro-switch-btn {
       background: rgba(10, 32, 22, 0.55);
       color: #efd784;
@@ -407,7 +425,6 @@
       transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    /* SVGロゴをボタン幅いっぱいに拡大表示（どの画面幅でも切れず・折り返さず維持） */
     .generate-main-btn svg {
       width: 100%;
       height: auto;
@@ -424,7 +441,7 @@
       box-shadow: none;
     }
 
-    /* JRA 8枠カラー馬番プレート（投票メモ用のコンパクト26px / 13px極太） */
+    /* JRA 8枠カラー馬番プレート（投票メモ用 26px / 13px極太） */
     .horse-plate-xl {
       display: inline-flex;
       align-items: center;
@@ -456,7 +473,7 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
-    /* 投票メモ行（説明文なしの控えめタップチェック対応） */
+    /* 投票メモ行 */
     .ticket-memo-row {
       cursor: pointer;
       transition: opacity 0.16s ease, background-color 0.16s ease;
@@ -648,190 +665,600 @@
       background: #b91c1c;
     }
 
-    /* ================= スマホ幅専用（639px以下）：背景＆ぼかしOFF軽量化＋余白引き締め ================= */
-    @media (max-width: 639px) {
-      /* 背景SVG・前景木の葉・Proゲートを非表示にして描画負荷をゼロ化 */
-      .turf-scene-bg,
-      .turf-wind-overlay,
-      .pro-gate-bg,
-      body.pro-body .pro-gate-bg {
-        display: none !important;
-      }
+    /* ================= 1月限定：新年競馬おみくじモーダル（和モダン紅白×金 ／ Pro時は漆黒×金×紅） ================= */
+    .newyear-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 26, 18, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
 
-      /* 背景を軽量なシンプルグラデーションのみに切替・画面外周余白を圧縮 */
+    .newyear-overlay.hidden {
+      display: none;
+    }
+
+    body.pro-body .newyear-overlay {
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .newyear-modal-card {
+      width: 100%;
+      max-width: 404px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fffdf7 0%, #fdf3e1 100%);
+      border: 2.5px solid #d97706;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      color: #291811;
+      animation: newyearPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.pro-body .newyear-modal-card {
+      background: linear-gradient(180deg, #1b161b 0%, #141117 100%);
+      border-color: #f59e0b;
+      color: #f8fafc;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+
+    .newyear-modal-header {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 58%, #b45309 100%);
+      border-bottom: 2px solid #fde68a;
+      color: #ffffff;
+    }
+
+    body.pro-body .newyear-modal-header {
+      background: linear-gradient(135deg, #3b080e 0%, #7f1d1d 60%, #78350f 100%);
+      border-bottom-color: #f59e0b;
+    }
+
+    .newyear-draw-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #b45309 100%);
+      color: #fef3c7;
+      border: 2px solid #fde68a;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .newyear-draw-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .newyear-draw-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .newyear-draw-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    .newyear-info-tile {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(217, 119, 6, 0.34);
+      border-radius: 14px;
+    }
+
+    body.pro-body .newyear-info-tile {
+      background: rgba(30, 34, 43, 0.92);
+      border-color: rgba(245, 158, 11, 0.34);
+      color: #f8fafc;
+    }
+
+    .newyear-race-tile {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border: 1.5px solid #d97706;
+      border-radius: 14px;
+    }
+
+    body.pro-body .newyear-race-tile {
+      background: linear-gradient(135deg, rgba(69, 26, 3, 0.56) 0%, rgba(30, 34, 43, 0.96) 100%);
+      border-color: #f59e0b;
+    }
+
+    /* JRA準拠グレードバッジカラー */
+    .newyear-grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .newyear-grade-badge.grade-g1 {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .newyear-grade-badge.grade-jg1 {
+      background: #92400e;
+      color: #fef3c7;
+    }
+
+    .newyear-grade-badge.grade-g2 {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .newyear-grade-badge.grade-g3 {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* 運勢ランク朱印スタンプ */
+    .newyear-rank-stamp {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      padding: 10px 22px;
+      border-radius: 16px;
+      border: 3px solid #b91c1c;
+      background: #ffffff;
+      color: #b91c1c;
+      box-shadow: inset 0 0 0 2px rgba(185, 28, 28, 0.14), 0 4px 12px rgba(185, 28, 28, 0.16);
+    }
+
+    .newyear-rank-stamp.is-kyo {
+      border-color: #334155;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+
+    .newyear-rank-stamp.is-daikyo {
+      border-color: #581c87;
+      color: #581c87;
+      background: #faf5ff;
+      box-shadow: inset 0 0 0 1.5px rgba(88, 28, 135, 0.28);
+    }
+
+    body.pro-body .newyear-rank-stamp {
+      background: #1a0c10;
+      border-color: #ef4444;
+      color: #fde68a;
+    }
+
+    body.pro-body .newyear-rank-stamp.is-kyo {
+      border-color: #94a3b8;
+      color: #e2e8f0;
+      background: #16181f;
+    }
+
+    body.pro-body .newyear-rank-stamp.is-daikyo {
+      border-color: #c084fc;
+      color: #e9d5ff;
+      background: #1b1026;
+    }
+
+    /* 7頭立て：出走馬選択カード */
+    .newyear-horse-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(185, 28, 28, 0.22);
+      color: #1f2937;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .newyear-horse-btn:active {
+      transform: scale(0.97);
+    }
+
+    .newyear-horse-btn.is-selected {
+      background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+      border: 2px solid #d97706;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.26);
+    }
+
+    body.pro-body .newyear-horse-btn {
+      background: rgba(30, 34, 43, 0.94);
+      border-color: rgba(245, 158, 11, 0.26);
+      color: #f8fafc;
+    }
+
+    body.pro-body .newyear-horse-btn.is-selected {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.72) 0%, rgba(45, 22, 18, 0.95) 100%);
+      border-color: #fbbf24;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .newyear-num-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .newyear-honmei-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #b91c1c;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    body.pro-body .newyear-honmei-mark {
+      color: #fde68a;
+    }
+
+    /* ミニ競馬レース：実況バー＆軽量芝コース（GPU transform駆動でスマホでも快適） */
+    .newyear-commentary-bar {
+      background: linear-gradient(90deg, #0f3d29 0%, #166534 100%);
+      color: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.02em;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.pro-body .newyear-commentary-bar {
+      background: linear-gradient(90deg, #2b070c 0%, #5c0f1b 100%);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+
+    .newyear-race-board {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 61, 41, 0.22);
+      background: repeating-linear-gradient(
+        90deg,
+        #3fa34d 0px,
+        #3fa34d 26px,
+        #4ab257 26px,
+        #4ab257 52px
+      );
+    }
+
+    body.pro-body .newyear-race-board {
+      border-color: #f59e0b;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e4d2b 0px,
+        #1e4d2b 26px,
+        #245a33 26px,
+        #245a33 52px
+      );
+    }
+
+    .newyear-lane-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.42);
+      position: relative;
+    }
+
+    .newyear-lane-row:last-child {
+      border-bottom: none;
+    }
+
+    .newyear-lane-row.is-player-lane {
+      background: rgba(254, 240, 138, 0.34);
+    }
+
+    .newyear-lane-track {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* スタート線＆ゴール板ライン */
+    .newyear-lane-track::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .newyear-lane-track::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: repeating-linear-gradient(
+        180deg,
+        #dc2626 0px,
+        #dc2626 5px,
+        #ffffff 5px,
+        #ffffff 10px
+      );
+    }
+
+    .newyear-runner {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 22px;
+      border-radius: 9999px;
+      transform: translate3d(0, -50%, 0);
+      will-change: transform;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+
+    .newyear-runner.is-player {
+      outline: 2.5px solid #facc15;
+      outline-offset: 1px;
+      z-index: 3;
+    }
+
+    .newyear-runner-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .newyear-runner.is-galloping .newyear-runner-inner {
+      animation: horseGallop 0.26s ease-in-out infinite alternate;
+    }
+
+    @keyframes horseGallop {
+      from { transform: translateY(-1.5px) rotate(-4deg); }
+      to { transform: translateY(1.5px) rotate(4deg); }
+    }
+
+    .newyear-finish-slot {
+      width: 34px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .newyear-finish-pill {
+      display: inline-block;
+      padding: 3px 5px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      animation: newyearPopIn 0.22s ease;
+    }
+
+    .newyear-finish-pill.is-first {
+      background: linear-gradient(135deg, #facc15 0%, #d97706 100%);
+      color: #111827;
+    }
+
+    .newyear-finish-pill.is-player-done {
+      outline: 1.5px solid #fde047;
+    }
+
+    /* 結果画面の着順ミニバッジ */
+    .newyear-finish-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(254, 243, 199, 0.92);
+      color: #7c2d12;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+
+    body.pro-body .newyear-finish-banner {
+      background: rgba(66, 32, 6, 0.78);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .newyear-result-reveal {
+      animation: newyearPopIn 0.26s ease;
+    }
+
+    @keyframes newyearPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ================= スマホ幅専用（639px以下）：背景SVG＆すりガラスOFF＋余白引き締め（PC版は完全維持） ================= */
+    @media (max-width: 639px) {
       body {
-        background: linear-gradient(180deg, #3ea1e3 0%, #6ec0f0 32%, #8dd170 74%, #579e40 100%);
         padding: 6px 6px 14px !important;
+        background: linear-gradient(180deg, #3b99de 0%, #5fb580 55%, #195e3a 100%);
       }
 
       body.pro-body {
-        background: linear-gradient(180deg, #070709 0%, #1b070b 55%, #070405 100%);
+        background: linear-gradient(180deg, #09090b 0%, #1c070b 55%, #070709 100%);
       }
 
-      /* すりガラス（backdrop-filter）をオフにしてくっきりした半透明〜ベタ塗りに切替 */
+      /* 描画負荷の高い背景SVG・木の葉・ゲート線画をスマホでは非表示 */
+      .turf-scene-bg,
+      .turf-wind-overlay,
+      .pro-gate-bg {
+        display: none !important;
+      }
+
+      /* すりガラス（backdrop-filter）と重い影をオフにしてくっきり塗りへ */
       .app-shell {
-        background: rgba(242, 250, 245, 0.95);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: 0 6px 20px rgba(10, 56, 38, 0.16);
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px !important;
+        box-shadow: 0 8px 22px rgba(8, 42, 26, 0.2);
       }
 
-      .app-header {
-        background: linear-gradient(135deg, #0e7045 0%, #229e62 100%);
+      .pro-mode.app-shell {
+        background: rgba(15, 17, 21, 0.94);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      }
+
+      .section-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #f5fbf7;
+        border-color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 4px 12px rgba(10, 52, 32, 0.12);
+      }
+
+      .pro-mode .section-card {
+        background: #171a20;
+        border-color: rgba(220, 38, 38, 0.58);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
       }
 
       .horseshoe-u {
         filter: none;
       }
 
-      .section-card {
-        background: #f6fbf8;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: 0 3px 10px rgba(12, 64, 42, 0.08);
+      /* スマホ用の余白引き締め */
+      .app-header {
+        padding: 10px 14px !important;
+      }
+
+      .brand-title {
+        font-size: 1.32rem;
+      }
+
+      main {
+        padding: 8px !important;
+      }
+
+      main > * + * {
+        margin-top: 8px !important;
+      }
+
+      .card-header {
+        padding: 9px 12px !important;
+      }
+
+      .section-card > div:not(.card-header) {
+        padding: 10px !important;
       }
 
       .inner-white-box {
-        background: #ffffff;
+        padding: 10px !important;
       }
 
-      .pro-mode.app-shell {
-        background: #0f1115;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52);
+      #betCardsContainer > * + * {
+        margin-top: 6px !important;
       }
 
-      .pro-mode .app-header {
-        background: linear-gradient(135deg, #1b070a 0%, #520d17 100%);
-      }
-
-      .pro-mode .section-card {
-        background: #171a20;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
-      }
-
-      .pro-mode .inner-white-box {
-        background: #1e222b;
-      }
-
-      /* スマホで見やすく余白・カード高さを引き締め（PC版には一切影響なし） */
-      #appShell {
-        border-radius: 20px;
-      }
-
-      #appShell .app-header {
-        padding: 10px 14px;
-      }
-
-      #appShell .brand-title {
-        font-size: 1.375rem;
-      }
-
-      #appShell main {
-        padding: 8px;
-      }
-
-      #appShell main > * + * {
-        margin-top: 10px;
-      }
-
-      #appShell .section-card > .card-header {
-        padding: 9px 12px;
-      }
-
-      #appShell .section-card > div:nth-child(2) {
-        padding: 9px;
-      }
-
-      #appShell .section-card > div:nth-child(2) > * + * {
-        margin-top: 9px;
-      }
-
-      #appShell div.inner-white-box:not(.ticket-memo-row) {
-        padding: 10px 11px;
-      }
-
-      #appShell div.inner-white-box:not(.ticket-memo-row) > * + * {
-        margin-top: 8px;
-      }
-
-      #appShell .quick-count-btn {
-        padding: 6px 4px;
-      }
-
-      #appShell .mode-tab-btn {
-        padding: 8px 4px;
-      }
-
-      #appShell #betCardsContainer > * + * {
-        margin-top: 7px;
-      }
-
-      #appShell .bet-swipe-wrap,
-      #appShell .bet-swipe-bg,
-      #appShell .bet-card {
+      .bet-card {
+        padding: 8px 10px !important;
         border-radius: 13px;
       }
 
-      #appShell .bet-card {
-        padding: 8px 10px;
-      }
-
-      #appShell .bet-bar {
-        width: 5px;
+      .bet-bar {
         height: 30px;
+        width: 5px;
       }
 
-      #appShell .bet-card > div:nth-child(2) {
-        gap: 6px;
-      }
-
-      #appShell .step-btn {
+      .step-btn {
         width: 38px;
         height: 38px;
         border-radius: 10px;
         font-size: 18px;
       }
 
-      #appShell .generate-main-btn {
+      .generate-main-btn {
         min-height: 46px;
-        padding: 3px 5px;
+        padding: 2px 5px;
+      }
+
+      /* 新年おみくじモーダル：スマホ幅ではぼかしオフで軽快表示 */
+      .newyear-overlay {
+        background: rgba(10, 22, 16, 0.8);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 8px;
+      }
+
+      body.pro-body .newyear-overlay {
+        background: rgba(0, 0, 0, 0.88);
+      }
+
+      .newyear-modal-card {
+        border-radius: 20px;
+      }
+
+      .newyear-lane-row {
+        height: 29px;
+        padding: 0 4px;
       }
     }
   </style>
 </head>
 <body class="py-3 px-2.5 sm:py-6 sm:px-4 flex justify-center items-start">
-  <!-- 通常モード専用：競馬場（雲・森・スタンド・ターフビジョン・ラチ・芝コース）を精密に構築した上で強めにぼかした背景シーン -->
+  <!-- 通常モード専用：競馬場背景シーン（PC表示） -->
   <div id="turfSceneBg" class="turf-scene-bg" aria-hidden="true">
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- 夏の青空グラデーション -->
         <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#3697df" />
           <stop offset="34%" stop-color="#65b8f0" />
           <stop offset="70%" stop-color="#b2e0fb" />
           <stop offset="100%" stop-color="#e8f6ff" />
         </linearGradient>
-
-        <!-- 右上からの柔らかい陽光グロー -->
         <radialGradient id="sunGlow" cx="84%" cy="4%" r="60%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
           <stop offset="24%" stop-color="#fffce8" stop-opacity="0.46" />
           <stop offset="56%" stop-color="#d8f2ff" stop-opacity="0.14" />
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
         </radialGradient>
-
-        <!-- 柔らかい斜光 -->
         <linearGradient id="godRayGrad" x1="100%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
           <stop offset="55%" stop-color="#fffef0" stop-opacity="0.11" />
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
         </linearGradient>
-
-        <!-- 入道雲ハイライト＆影 -->
         <linearGradient id="cloudTop" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#ffffff" />
           <stop offset="68%" stop-color="#f4faff" />
@@ -841,8 +1268,6 @@
           <stop offset="0%" stop-color="#c8e1f5" />
           <stop offset="100%" stop-color="#a8cce8" />
         </linearGradient>
-
-        <!-- 遠景の森（2層の空気遠近） -->
         <linearGradient id="farForestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#8bbba2" />
           <stop offset="100%" stop-color="#669981" />
@@ -852,15 +1277,11 @@
           <stop offset="55%" stop-color="#4e8958" />
           <stop offset="100%" stop-color="#376944" />
         </linearGradient>
-
-        <!-- 内側ダート走路 -->
         <linearGradient id="dirtTrack" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#e7d2b5" />
           <stop offset="55%" stop-color="#d8b994" />
           <stop offset="100%" stop-color="#c59e77" />
         </linearGradient>
-
-        <!-- 芝コースベース＆陽光帯 -->
         <linearGradient id="turfBase" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#c4e684" />
           <stop offset="42%" stop-color="#9ed367" />
@@ -879,8 +1300,6 @@
           <stop offset="0%" stop-color="#88c259" stop-opacity="0.22" />
           <stop offset="100%" stop-color="#53933b" stop-opacity="0.24" />
         </linearGradient>
-
-        <!-- グランドスタンドガラス＆屋根 -->
         <linearGradient id="standGlass" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#566f7f" />
           <stop offset="45%" stop-color="#6e8c9e" />
@@ -891,8 +1310,6 @@
           <stop offset="0%" stop-color="#d8ccb0" />
           <stop offset="100%" stop-color="#b5a688" />
         </linearGradient>
-
-        <!-- 木の葉グラデーション -->
         <linearGradient id="leafFresh" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#b8e85e" />
           <stop offset="55%" stop-color="#6cb742" />
@@ -903,8 +1320,6 @@
           <stop offset="55%" stop-color="#89cf4c" />
           <stop offset="100%" stop-color="#4e9434" />
         </linearGradient>
-
-        <!-- 距離・被写界深度ごとの強めガウスぼかし（クリッピング防止のため userSpaceOnUse 指定） -->
         <filter id="cloudBlur" filterUnits="userSpaceOnUse" x="-80" y="-80" width="1600" height="1060">
           <feGaussianBlur stdDeviation="12" />
         </filter>
@@ -938,68 +1353,36 @@
       <rect width="1440" height="560" fill="url(#skyGrad)" />
       <rect width="1440" height="640" fill="url(#sunGlow)" />
 
-      <!-- 2. 雄大な入道雲（多層で立体的に描いたうえで強めにぼかす） -->
+      <!-- 2. 雄大な入道雲 -->
       <g filter="url(#cloudBlur)">
-        <!-- 左側の入道雲（ターフビジョンの背後にそびえる） -->
         <g>
-          <path
-            d="M-30 532 L-30 358 C6 334 46 336 74 358 C88 308 134 274 186 284 C202 224 272 198 326 232 C360 254 374 298 360 338 C402 332 438 356 448 394 C484 384 528 402 544 438 C576 442 602 466 610 498 C636 504 658 518 672 536 Z"
-            fill="url(#cloudTop)"
-          />
+          <path d="M-30 532 L-30 358 C6 334 46 336 74 358 C88 308 134 274 186 284 C202 224 272 198 326 232 C360 254 374 298 360 338 C402 332 438 356 448 394 C484 384 528 402 544 438 C576 442 602 466 610 498 C636 504 658 518 672 536 Z" fill="url(#cloudTop)" />
           <circle cx="242" cy="272" r="78" fill="#ffffff" opacity="0.92" />
           <circle cx="152" cy="340" r="66" fill="#ffffff" opacity="0.86" />
           <circle cx="388" cy="382" r="58" fill="#f7fbff" opacity="0.88" />
-          <path
-            d="M72 412 C116 388 172 396 208 424 C248 398 304 406 336 442 C382 432 430 448 464 482 C512 476 560 492 598 518 L-30 534 L-30 442 C10 416 44 412 72 412 Z"
-            fill="url(#cloudShade)"
-            opacity="0.72"
-          />
+          <path d="M72 412 C116 388 172 396 208 424 C248 398 304 406 336 442 C382 432 430 448 464 482 C512 476 560 492 598 518 L-30 534 L-30 442 C10 416 44 412 72 412 Z" fill="url(#cloudShade)" opacity="0.72" />
         </g>
-
-        <!-- 右中央〜スタンド背後に広がる大きな夏雲 -->
         <g>
-          <path
-            d="M618 296 C654 276 700 282 730 302 C750 252 798 224 844 232 C836 160 894 102 964 110 C1002 68 1082 68 1122 114 C1168 100 1222 124 1238 170 L1238 356 L678 356 C652 346 628 326 618 296 Z"
-            fill="url(#cloudTop)"
-          />
+          <path d="M618 296 C654 276 700 282 730 302 C750 252 798 224 844 232 C836 160 894 102 964 110 C1002 68 1082 68 1122 114 C1168 100 1222 124 1238 170 L1238 356 L678 356 C652 346 628 326 618 296 Z" fill="url(#cloudTop)" />
           <circle cx="964" cy="176" r="88" fill="#ffffff" opacity="0.92" />
           <circle cx="852" cy="242" r="64" fill="#ffffff" opacity="0.85" />
           <circle cx="1084" cy="172" r="74" fill="#f7fbff" opacity="0.86" />
-          <path
-            d="M718 306 C768 278 828 282 868 308 C914 264 1002 260 1058 298 C1106 282 1168 290 1220 322 L1220 364 L682 364 Z"
-            fill="url(#cloudShade)"
-            opacity="0.68"
-          />
+          <path d="M718 306 C768 278 828 282 868 308 C914 264 1002 260 1058 298 C1106 282 1168 290 1220 322 L1220 364 L682 364 Z" fill="url(#cloudShade)" opacity="0.68" />
         </g>
-
-        <!-- 中央奥の低い水平線雲 -->
-        <path
-          d="M620 486 C652 460 704 452 746 470 C774 434 832 426 868 456 C904 452 946 472 962 504 L962 544 L604 544 Z"
-          fill="#eef8ff"
-          opacity="0.88"
-        />
+        <path d="M620 486 C652 460 704 452 746 470 C774 434 832 426 868 456 C904 452 946 472 962 504 L962 544 L604 544 Z" fill="#eef8ff" opacity="0.88" />
       </g>
 
-      <!-- 3. 柔らかい斜光（ゴッドレイ） -->
+      <!-- 3. 柔らかい斜光 -->
       <g filter="url(#rayBlur)">
         <polygon points="940,-20 1120,-20 620,900 380,900" fill="url(#godRayGrad)" />
         <polygon points="1180,-20 1330,-20 960,900 790,900" fill="url(#godRayGrad)" />
         <polygon points="720,-20 820,-20 260,900 120,900" fill="url(#godRayGrad)" opacity="0.55" />
       </g>
 
-      <!-- 4. 遠景の森・並木＆照明塔（2層で奥行きを出しつつ強めにぼかす） -->
+      <!-- 4. 遠景の森・並木＆照明塔 -->
       <g filter="url(#forestBlur)">
-        <!-- 奥の霞んだ森 -->
-        <path
-          d="M-20 530 Q26 502 74 522 Q126 496 182 518 Q240 494 302 520 Q366 498 424 522 Q484 500 544 524 Q606 502 668 524 Q728 506 788 524 Q848 502 910 524 Q968 498 1030 526 L1030 562 L-20 562 Z"
-          fill="url(#farForestGrad)"
-        />
-        <!-- 手前の濃い森・樹冠の凹凸 -->
-        <path
-          d="M-20 538 Q18 518 58 534 Q102 510 152 532 Q204 512 258 534 Q314 516 368 536 Q424 514 480 538 Q536 518 594 538 Q650 520 706 540 Q762 522 818 540 Q874 516 930 538 Q986 512 1044 540 L1044 568 L-20 568 Z"
-          fill="url(#nearForestGrad)"
-        />
-        <!-- 樹冠の陽だまりハイライト -->
+        <path d="M-20 530 Q26 502 74 522 Q126 496 182 518 Q240 494 302 520 Q366 498 424 522 Q484 500 544 524 Q606 502 668 524 Q728 506 788 524 Q848 502 910 524 Q968 498 1030 526 L1030 562 L-20 562 Z" fill="url(#farForestGrad)" />
+        <path d="M-20 538 Q18 518 58 534 Q102 510 152 532 Q204 512 258 534 Q314 516 368 536 Q424 514 480 538 Q536 518 594 538 Q650 520 706 540 Q762 522 818 540 Q874 516 930 538 Q986 512 1044 540 L1044 568 L-20 568 Z" fill="url(#nearForestGrad)" />
         <g fill="#8cc57c" opacity="0.52">
           <circle cx="88" cy="524" r="18" />
           <circle cx="212" cy="522" r="20" />
@@ -1009,7 +1392,6 @@
           <circle cx="754" cy="528" r="16" />
           <circle cx="876" cy="524" r="20" />
         </g>
-        <!-- 遠方の照明塔シルエット -->
         <g stroke="#567278" stroke-width="3" fill="#cfdbe0">
           <line x1="726" y1="494" x2="726" y2="538" />
           <rect x="719" y="486" width="14" height="10" rx="2" stroke="none" />
@@ -1018,10 +1400,8 @@
         </g>
       </g>
 
-      <!-- 5. 競馬場建築群：ターフビジョン・パトロールタワー・ゴール板・グランドスタンド（精密作画＋強めぼかし） -->
+      <!-- 5. 競馬場建築群：ターフビジョン・パトロールタワー・ゴール板・グランドスタンド -->
       <g filter="url(#buildingBlur)">
-        <!-- === 左側：パトロールタワー（左・右）＆大型ターフビジョン === -->
-        <!-- 左パトロールタワー -->
         <g>
           <polygon points="88,468 134,468 130,476 92,476" fill="#46725a" />
           <rect x="96" y="476" width="30" height="18" fill="#6b947f" />
@@ -1034,22 +1414,14 @@
             <line x1="95" y1="528" x2="126" y2="544" stroke-width="2" />
           </g>
         </g>
-
-        <!-- 大型ターフビジョン（遠近パース付きの本格筐体） -->
         <g>
-          <!-- 下部コンクリート基礎 -->
           <polygon points="154,540 388,542 388,558 154,558" fill="#89969c" />
-          <!-- 左側面（奥行き厚み） -->
           <polygon points="146,436 168,432 168,546 146,544" fill="#c0cace" />
-          <!-- 正面外装フレーム -->
           <polygon points="168,432 396,458 396,546 168,546" fill="#e1e8eb" />
-          <!-- 黒縁LEDスクリーン -->
           <polygon points="175,440 389,464 389,539 175,539" fill="#3a474f" />
-          <!-- 画面内の淡いコース中継＆オッズ表示（ぼかしたときに自然な情報密度になる） -->
           <polygon points="181,447 322,462 322,533 181,533" fill="#516670" />
           <polygon points="181,492 322,486 322,533 181,533" fill="#6b9162" opacity="0.62" />
           <path d="M181 508 Q250 494 294 490" stroke="#e4eef2" stroke-width="4" fill="none" opacity="0.65" />
-          <!-- 右側着順パネル -->
           <rect x="330" y="468" width="52" height="62" fill="#29343a" />
           <rect x="335" y="474" width="10" height="6" fill="#facc15" opacity="0.85" />
           <rect x="348" y="474" width="28" height="6" fill="#94a3b8" opacity="0.7" />
@@ -1060,8 +1432,6 @@
           <rect x="335" y="510" width="10" height="6" fill="#4ade80" opacity="0.85" />
           <rect x="348" y="510" width="22" height="6" fill="#94a3b8" opacity="0.7" />
         </g>
-
-        <!-- 右パトロールタワー（遠近で小さめ） -->
         <g>
           <polygon points="418,484 452,484 449,490 421,490" fill="#4b755e" />
           <rect x="424" y="490" width="22" height="13" fill="#6e9682" />
@@ -1072,57 +1442,33 @@
             <line x1="444" y1="516" x2="426" y2="532" stroke-width="1.6" />
           </g>
         </g>
-
-        <!-- === 右側：JRA大型グランドスタンド（消失点 VP=(680, 535) に向かって正確にパース収束） === -->
-        <!-- 奥側のサブスタンド棟（ガラス張りウィング） -->
         <g>
           <polygon points="794,454 918,410 918,546 794,544" fill="#d9e3e8" />
-          <!-- ガラス窓帯 -->
           <polygon points="802,470 896,444 896,506 802,516" fill="url(#standGlass)" />
           <g stroke="#d2dee4" stroke-width="2" opacity="0.65">
             <line x1="826" y1="463" x2="826" y2="513" />
             <line x1="850" y1="457" x2="850" y2="510" />
             <line x1="874" y1="450" x2="874" y2="508" />
           </g>
-          <!-- サブスタンド庇屋根 -->
           <polygon points="758,452 904,398 926,408 770,458" fill="#f1ead8" />
           <polygon points="770,458 926,408 920,418 784,462" fill="#b8ad94" />
-          <!-- 下部スロープ観客席 -->
           <polygon points="752,542 918,504 918,548 752,548" fill="#e6dcc4" />
         </g>
-
-        <!-- メイングランドスタンド本体 -->
         <g>
-          <!-- 陰影ベース躯体 -->
           <polygon points="894,382 1440,86 1440,626 894,552" fill="#6f7f88" />
-
-          <!-- 第4層（最上階ガラス＆コンコース） -->
           <polygon points="896,386 1440,118 1440,186 896,416" fill="url(#standGlass)" />
-          <!-- ガラス窓の反射＆縦サッシ -->
           <polygon points="1030,320 1120,276 1090,342 1000,378" fill="#a2cae0" opacity="0.28" />
           <polygon points="1240,216 1340,166 1304,244 1204,292" fill="#a2cae0" opacity="0.25" />
-
-          <!-- 第4層バルコニー床・帯（クリーム石材） -->
           <polygon points="890,414 1440,188 1440,224 890,432" fill="#efe6d0" />
           <polygon points="890,430 1440,224 1440,236 890,438" fill="#c7bba1" />
-
-          <!-- 第3層ガラス＆張り出しVIPボックス -->
           <polygon points="890,436 1440,234 1440,296 890,464" fill="url(#standGlass)" />
-          <!-- 中央やや左に張り出す実況・来賓ボックス（添付画像の特徴） -->
           <polygon points="1028,386 1188,314 1188,364 1028,418" fill="#dfd5bc" />
           <polygon points="1036,392 1180,326 1180,356 1036,410" fill="#4f6674" />
-
-          <!-- 第3層バルコニー帯 -->
           <polygon points="886,462 1440,298 1440,334 886,482" fill="#f3ebd6" />
           <polygon points="886,480 1440,334 1440,344 886,488" fill="#c5b89e" />
-
-          <!-- 第2層ガラス＆テラス -->
           <polygon points="886,486 1440,344 1440,404 886,512" fill="url(#standGlass)" />
           <polygon points="882,510 1440,404 1440,438 882,530" fill="#eee4cc" />
-
-          <!-- 下部スタンド大観客席（階段＆コンコース出入口＝ボミトリー） -->
           <polygon points="820,548 1440,438 1440,618 820,554" fill="#eadec3" />
-          <!-- 座席の段差ストライプ（消失点方向） -->
           <g stroke="#c6b89a" stroke-width="3">
             <line x1="856" y1="546" x2="1440" y2="466" />
             <line x1="864" y1="552" x2="1440" y2="494" />
@@ -1130,20 +1476,13 @@
             <line x1="884" y1="564" x2="1440" y2="554" />
             <line x1="896" y1="570" x2="1440" y2="584" />
           </g>
-          <!-- 階段スロープ＆入口ゲート影 -->
           <polygon points="974,548 1118,504 1118,546 974,568" fill="#d7c9ab" />
           <polygon points="1056,536 1110,520 1110,558 1056,568" fill="#5b6870" />
           <polygon points="1220,526 1384,474 1384,536 1220,574" fill="#d5c6a7" />
           <polygon points="1306,512 1372,492 1372,548 1306,566" fill="#546169" />
-
-          <!-- 象徴的な大屋根（軒下・トラス支柱・青空が抜ける5連天窓スリット） -->
-          <!-- 屋根軒下プレート -->
           <polygon points="778,360 1188,-16 1440,-16 1440,124 892,388" fill="url(#standRoofUnder)" />
-          <!-- 屋根先端の明るいホワイトベージュ縁 -->
           <polygon points="778,360 1188,-16 1224,-16 806,366" fill="#f7f2e2" />
           <polygon points="778,360 806,366 894,388 874,382" fill="#e5dbc2" />
-
-          <!-- 青空が抜ける天窓スリット群（添付画像のルーバー天窓を忠実再現） -->
           <g fill="#73bff2" stroke="#6c7d86" stroke-width="2">
             <polygon points="1174,34 1262,-12 1330,8 1242,56" />
             <polygon points="1084,112 1168,62 1230,80 1148,132" />
@@ -1151,68 +1490,47 @@
             <polygon points="926,248 996,204 1046,220 978,264" />
             <polygon points="856,306 918,266 962,280 902,320" />
           </g>
-          <!-- 天窓のルーバー桟＆屋根下構造梁・支柱 -->
           <g stroke="#566770" stroke-width="3">
             <line x1="1202" y1="20" x2="1272" y2="40" />
             <line x1="1112" y1="96" x2="1176" y2="114" />
             <line x1="1028" y1="168" x2="1088" y2="186" />
             <line x1="950" y1="234" x2="1004" y2="250" />
-            <!-- 軒下トラス支柱 -->
             <line x1="904" y1="382" x2="904" y2="424" stroke-width="5" />
             <line x1="1022" y1="322" x2="1022" y2="372" stroke-width="6" />
             <line x1="1156" y1="254" x2="1156" y2="314" stroke-width="7" />
             <line x1="1308" y1="176" x2="1308" y2="246" stroke-width="8" />
           </g>
         </g>
-
-        <!-- ゴール板（丸いアーチ頭頂＋スマートなJRAゴール支柱・台座） -->
         <g>
           <polygon points="534,552 574,550 574,572 534,575" fill="#e9f1f4" />
-          <path
-            d="M542 568 L542 496 A14 14 0 0 1 570 496 L570 566 L563 566 L563 496 A7 7 0 0 0 549 496 L549 568 Z"
-            fill="#d9563c"
-          />
-          <path
-            d="M549 567 L549 496 A7 7 0 0 1 563 496 L563 566 L559 566 L559 496 A3 3 0 0 0 553 496 L553 567 Z"
-            fill="#ffffff"
-          />
+          <path d="M542 568 L542 496 A14 14 0 0 1 570 496 L570 566 L563 566 L563 496 A7 7 0 0 0 549 496 L549 568 Z" fill="#d9563c" />
+          <path d="M549 567 L549 496 A7 7 0 0 1 563 496 L563 566 L559 566 L559 496 A3 3 0 0 0 553 496 L553 567 Z" fill="#ffffff" />
           <rect x="554" y="502" width="4" height="64" fill="#4b9460" />
         </g>
       </g>
 
-      <!-- 6. 芝コース（刈り目ストライプ＋太陽光帯・控えめな柔らかぼかし） -->
+      <!-- 6. 芝コース -->
       <g filter="url(#turfBlur)">
-        <!-- メイン芝フィールド -->
         <polygon points="-20,664 686,536 806,536 1460,642 1460,920 -20,920" fill="url(#turfBase)" />
-        <!-- 消失点から手前へ広がる芝の刈り目ストライプ（本物の競馬場らしい奥行き） -->
         <polygon points="686,536 704,536 120,920 -20,920" fill="url(#turfStripeDark)" />
         <polygon points="704,536 724,536 420,920 120,920" fill="url(#turfStripeLight)" />
         <polygon points="724,536 746,536 740,920 420,920" fill="url(#turfStripeDark)" />
         <polygon points="746,536 768,536 1060,920 740,920" fill="url(#turfStripeLight)" />
         <polygon points="768,536 790,536 1380,920 1060,920" fill="url(#turfStripeDark)" />
         <polygon points="790,536 808,536 1460,820 1380,920" fill="url(#turfStripeLight)" />
-        <!-- 中央の陽光グロウ -->
         <polygon points="440,584 820,536 1280,920 180,920" fill="url(#turfLightBand)" />
       </g>
 
-      <!-- 7. 内側ダート走路・生垣・左右の白ラチ（遠近パースで精密配置したうえで強めにぼかす） -->
+      <!-- 7. 内側ダート走路・生垣・左右の白ラチ -->
       <g filter="url(#railBlur)">
-        <!-- 左手前：内側ダート走路 -->
         <polygon points="-20,564 676,535 -20,676" fill="url(#dirtTrack)" />
-        <!-- ダート走路の奥の生垣＆補助ラチ -->
         <polygon points="-20,554 662,535 662,542 -20,576" fill="#4b7f52" />
         <path d="M-20 582 Q324 556 672 536" stroke="#f2f8fa" stroke-width="5.5" fill="none" />
-
-        <!-- 左側：メイン内ラチ（芝とダートの境界を走る白レール＆等比パース支柱） -->
-        <!-- 芝へ落ちるラチの影 -->
         <path d="M-20 676 Q344 592 678 538 Q718 534 748 534" stroke="#36623a" stroke-width="18" fill="none" opacity="0.28" />
-        <!-- ゴール付近の低い植え込み -->
         <ellipse cx="524" cy="566" rx="28" ry="12" fill="#4f8854" />
         <ellipse cx="556" cy="562" rx="24" ry="10" fill="#5e9b5c" />
-        <!-- 白ラチ本体 -->
         <path d="M-20 662 Q344 584 678 536 Q718 533 748 533" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round" />
         <path d="M-20 668 Q344 589 678 538" stroke="#9db5bd" stroke-width="3" fill="none" />
-        <!-- パース収束する白ラチ支柱群 -->
         <g stroke="#ffffff" stroke-linecap="round">
           <line x1="28" y1="654" x2="28" y2="722" stroke-width="9" />
           <line x1="112" y1="636" x2="112" y2="696" stroke-width="8" />
@@ -1227,14 +1545,10 @@
           <line x1="620" y1="546" x2="620" y2="562" stroke-width="2.2" />
           <line x1="654" y1="541" x2="654" y2="554" stroke-width="1.8" />
         </g>
-
-        <!-- 右側：スタンド前の生垣＆外ラチ -->
         <path d="M768 538 Q1090 578 1460 644" stroke="#4f8550" stroke-width="28" fill="none" />
         <path d="M768 534 Q1090 572 1460 634" stroke="#78b162" stroke-width="10" fill="none" opacity="0.82" />
-        <!-- 外ラチ本体 -->
         <path d="M764 538 Q1090 576 1460 636" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" />
         <path d="M764 543 Q1090 581 1460 641" stroke="#99b0b8" stroke-width="2.5" fill="none" />
-        <!-- 外ラチのパース収束支柱群 -->
         <g stroke="#ffffff" stroke-linecap="round">
           <line x1="850" y1="549" x2="850" y2="564" stroke-width="2.4" />
           <line x1="910" y1="556" x2="910" y2="574" stroke-width="3" />
@@ -1257,7 +1571,7 @@
         <circle cx="1310" cy="804" r="30" fill="#fffce8" opacity="0.86" />
       </g>
 
-      <!-- 9. 静止＆強めボケの木の葉（輪郭線なし・奥行き3層の前ボケ表現） -->
+      <!-- 9. 前ボケの木の葉 -->
       <g filter="url(#leafMidBlur)" opacity="0.68">
         <path d="M126 84 Q162 62 194 82 Q160 108 126 84 Z" fill="url(#leafLight)" />
         <path d="M396 66 Q430 54 454 82 Q418 96 396 66 Z" fill="url(#leafFresh)" />
@@ -1270,7 +1584,6 @@
         <path d="M642 624 Q678 604 710 624 Q674 648 642 624 Z" fill="url(#leafFresh)" />
         <path d="M982 652 Q1018 630 1048 650 Q1014 676 982 652 Z" fill="url(#leafLight)" />
       </g>
-
       <g filter="url(#leafSoftBlur)" opacity="0.6">
         <path d="M210 186 Q272 148 328 180 Q268 222 210 186 Z" fill="url(#leafLight)" />
         <path d="M788 168 Q854 128 914 160 Q850 204 788 168 Z" fill="url(#leafFresh)" />
@@ -1278,7 +1591,6 @@
         <path d="M956 468 Q1024 424 1084 456 Q1020 504 956 468 Z" fill="url(#leafFresh)" />
         <path d="M380 718 Q444 678 502 710 Q440 754 380 718 Z" fill="url(#leafFresh)" />
       </g>
-
       <g filter="url(#leafDeepBlur)" opacity="0.56">
         <path d="M44 680 Q102 782 240 828 Q144 842 86 780 Q46 738 44 680 Z" fill="#5da839" />
         <path d="M1086 774 Q1192 710 1292 636 Q1254 756 1162 802 Q1118 818 1086 774 Z" fill="#56a135" />
@@ -1289,7 +1601,7 @@
     </svg>
   </div>
 
-  <!-- 通常モード専用：画面上部・中央・四隅に静かに溶け込む強めボケ木の葉＆光ボケ（静止・操作完全透過） -->
+  <!-- 通常モード専用：ボケ木の葉前景レイヤー（PC表示） -->
   <div id="turfWindOverlay" class="turf-wind-overlay" aria-hidden="true">
     <svg class="bokeh-leaf" style="--leaf-x: 4%; --leaf-y: 3%; --leaf-w: 66px; --leaf-rot: -24deg; --leaf-blur: 9px; --leaf-op: 0.42;" viewBox="0 0 80 44">
       <path d="M4 28 Q38 -2 76 14 Q44 46 4 28 Z" fill="#85cf48" />
@@ -1320,37 +1632,23 @@
     <span class="bokeh-light" style="--mote-x: 82%; --mote-y: 66%; --mote-s: 54px;"></span>
   </div>
 
-  <!-- Proモード専用：黒地×赤ワイヤーフレームのスターティングゲート背景 -->
+  <!-- Proモード専用：黒地×赤ワイヤーフレームのスターティングゲート背景（PC表示） -->
   <div id="proGateBg" class="pro-gate-bg" aria-hidden="true">
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <rect width="1600" height="900" fill="#000000" />
-
-      <!-- 1. 遠景の雲・ターフビジョン・森・右グランドスタンド輪郭 -->
       <g fill="#000000" stroke="#cc1111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-        <!-- 左上の雲 -->
         <path d="M0 78 C24 62 56 66 76 80 C94 42 152 34 188 58 C214 54 234 72 228 94 C252 94 270 110 256 124 L0 124 Z" />
-        <!-- ターフビジョン右奥の雲 -->
         <path d="M352 132 C384 128 408 144 414 164 C442 146 488 152 504 178 C536 176 566 184 584 194 C612 194 636 200 644 206 L352 206 Z" />
-        <!-- スタンド左奥の雲 -->
         <path d="M754 120 C768 106 792 106 808 112 C822 86 854 84 872 96 C890 62 944 54 978 78 L930 132 L898 134 L882 126 L754 124 Z" />
-
-        <!-- 左：大型ターフビジョン -->
         <polygon points="74,134 92,132 92,258 74,258" />
         <polygon points="92,132 280,168 280,262 92,258" />
         <polygon points="100,144 270,175 270,252 100,248" />
-        <!-- ゴール板ポスト -->
         <line x1="460" y1="224" x2="460" y2="262" />
         <rect x="456" y="210" width="8" height="14" />
-
-        <!-- 地平線の森シルエット -->
         <path d="M0 246 Q22 232 46 244 Q68 236 86 248 L86 268 L0 268 Z" />
         <path d="M280 248 Q304 236 328 248 Q354 234 382 248 Q410 238 438 250 L498 250 L498 238 L538 238 L538 248 L590 248 L590 266 L280 266 Z" />
         <path d="M594 256 Q626 244 658 254 Q692 244 726 256 Q762 246 798 256 Q836 244 874 254 Q896 244 916 252 L916 268 L594 268 Z" />
-
-        <!-- 右：グランドスタンド（大屋根と段差バルコニー） -->
-        <!-- サブスタンド -->
         <polygon points="896,222 968,216 1022,222 1022,266 912,266 912,232" />
-        <!-- 大屋根＆段差階層 -->
         <path d="M1056,0 L924,126 L1004,136 L1022,188 L998,198 L1024,206 L996,216 L1028,224 L1008,232 L1038,238 L958,262 L1600,296 L1600,0 Z" />
         <line x1="924" y1="126" x2="1084" y2="0" opacity="0.55" />
         <line x1="1004" y1="136" x2="1600" y2="18" />
@@ -1358,16 +1656,12 @@
         <line x1="998" y1="198" x2="1600" y2="106" />
         <line x1="996" y1="216" x2="1600" y2="138" />
         <line x1="1008" y1="232" x2="1600" y2="174" />
-        <!-- 下部階段・ゲート開口 -->
         <polygon points="958,262 1018,242 1044,242 992,266" />
         <polygon points="1072,268 1146,240 1184,240 1184,274" />
         <polygon points="1340,282 1418,238 1524,238 1456,292" />
       </g>
-
-      <!-- 2. コース遠近グリッド＆左右のラチ -->
       <g stroke="#9e0c0c" stroke-width="1.2" fill="none">
         <polygon points="722,264 878,264 1140,342 460,342" fill="#050000" />
-        <!-- 放射パース線 -->
         <line x1="800" y1="264" x2="800" y2="342" />
         <line x1="786" y1="264" x2="736" y2="342" />
         <line x1="772" y1="264" x2="670" y2="342" />
@@ -1377,7 +1671,6 @@
         <line x1="828" y1="264" x2="930" y2="342" />
         <line x1="842" y1="264" x2="1000" y2="342" />
         <line x1="856" y1="264" x2="1072" y2="342" />
-        <!-- 横パース線 -->
         <line x1="700" y1="272" x2="900" y2="272" />
         <line x1="670" y1="281" x2="930" y2="281" />
         <line x1="634" y1="291" x2="966" y2="291" />
@@ -1385,10 +1678,7 @@
         <line x1="544" y1="317" x2="1056" y2="317" />
         <line x1="490" y1="332" x2="1110" y2="332" />
       </g>
-
-      <!-- 左右ラチ -->
       <g fill="#000000" stroke="#d41111" stroke-width="1.9" stroke-linejoin="round">
-        <!-- 左ラチ -->
         <polygon points="0,278 326,268 326,278 0,294" />
         <polygon points="424,306 720,264 720,270 424,322" />
         <line x1="464" y1="316" x2="456" y2="338" />
@@ -1398,7 +1688,6 @@
         <line x1="580" y1="294" x2="576" y2="308" />
         <line x1="606" y1="289" x2="603" y2="301" />
         <line x1="632" y1="284" x2="630" y2="294" />
-        <!-- 右ラチ -->
         <polygon points="874,264 1600,322 1600,342 874,270" />
         <line x1="964" y1="278" x2="964" y2="292" />
         <line x1="998" y1="282" x2="998" y2="298" />
@@ -1406,19 +1695,12 @@
         <line x1="1078" y1="291" x2="1078" y2="314" />
         <line x1="1126" y1="296" x2="1126" y2="324" />
       </g>
-
-      <!-- 3. 左右隣のゲート枠＆側面奥行きメッシュ -->
       <g fill="#000000" stroke="#c81010" stroke-width="2" stroke-linejoin="round">
-        <!-- 左隣ゲート扉 -->
         <path d="M0,322 L232,322 Q248,322 248,338 L248,880 L0,880 Z" />
         <rect x="0" y="346" width="218" height="122" rx="8" />
-        <!-- 左内壁パネル -->
         <polygon points="252,328 326,348 326,890 252,850" />
-
-        <!-- 右隣ゲート扉 -->
         <path d="M1600,322 L1368,322 Q1352,322 1352,338 L1352,880 L1600,880 Z" />
         <polygon points="1380,350 1600,346 1600,468 1380,456" />
-        <!-- 右側面ラティス格子（奥行きメッシュ） -->
         <polygon points="1274,348 1348,328 1348,850 1274,890" />
         <g stroke="#9a0c0c" stroke-width="1.3">
           <line x1="1292" y1="344" x2="1292" y2="878" />
@@ -1431,16 +1713,10 @@
           <line x1="1274" y1="750" x2="1348" y2="732" />
         </g>
       </g>
-
-      <!-- 4. 中央スターティングゲート両開き扉（上段格子＋Xブレース板＋下段6×6メッシュ） -->
       <g stroke="#e01414" stroke-linejoin="round">
-        <!-- === 左扉 === -->
         <path d="M442,338 L788,324 Q796,324 796,334 L796,796 L442,882 Z" fill="#030000" stroke-width="2.8" />
         <path d="M450,346 L788,332 L788,788 L450,870 Z" fill="none" stroke-width="1.5" />
-
-        <!-- 左扉・上段左メッシュ枠 -->
         <polygon points="462,360 632,350 632,474 462,492" fill="#000000" stroke-width="2.2" />
-        <!-- 上段パイプバー -->
         <path d="M464,378 L536,368 C548,368 550,398 538,402 L464,418 Z" fill="#050000" stroke-width="1.8" />
         <g stroke="#c91010" stroke-width="1.4">
           <line x1="504" y1="358" x2="504" y2="487" />
@@ -1449,53 +1725,36 @@
           <line x1="462" y1="404" x2="632" y2="392" />
           <line x1="462" y1="448" x2="632" y2="434" />
         </g>
-
-        <!-- 左扉・上段Xブレース黒パネル -->
         <polygon points="640,348 724,344 724,464 640,473" fill="#050000" stroke-width="2" />
         <line x1="640" y1="348" x2="724" y2="464" stroke="#9e0c0c" stroke-width="1.2" />
         <line x1="724" y1="344" x2="640" y2="473" stroke="#9e0c0c" stroke-width="1.2" />
-
-        <!-- 左扉・上段内側小メッシュ -->
         <polygon points="732,344 778,342 778,458 732,463" fill="#000000" stroke-width="1.8" />
         <line x1="755" y1="343" x2="755" y2="460" stroke="#c91010" stroke-width="1.3" />
         <line x1="732" y1="382" x2="778" y2="380" stroke="#c91010" stroke-width="1.3" />
         <line x1="732" y1="420" x2="778" y2="418" stroke="#c91010" stroke-width="1.3" />
-
-        <!-- 左扉・下段大メッシュ枠 -->
         <polygon points="462,512 778,476 778,778 462,852" fill="#000000" stroke-width="2.4" />
         <g stroke="#cc1111" stroke-width="1.5">
-          <!-- 縦格子 -->
           <line x1="518" y1="506" x2="518" y2="839" />
           <line x1="572" y1="500" x2="572" y2="826" />
           <line x1="626" y1="493" x2="626" y2="814" />
           <line x1="678" y1="487" x2="678" y2="801" />
           <line x1="728" y1="482" x2="728" y2="790" />
-          <!-- 横格子（遠近角度） -->
           <line x1="462" y1="568" x2="778" y2="526" />
           <line x1="462" y1="624" x2="778" y2="576" />
           <line x1="462" y1="680" x2="778" y2="626" />
           <line x1="462" y1="736" x2="778" y2="676" />
           <line x1="462" y1="792" x2="778" y2="726" />
         </g>
-        <!-- 左扉・ハンドル枠 -->
         <rect x="730" y="576" width="42" height="52" rx="8" fill="none" stroke-width="2" />
-
-        <!-- === 右扉 === -->
         <path d="M1158,338 L812,324 Q804,324 804,334 L804,796 L1158,882 Z" fill="#030000" stroke-width="2.8" />
         <path d="M1150,346 L812,332 L812,788 L1150,870 Z" fill="none" stroke-width="1.5" />
-
-        <!-- 右扉・上段内側小メッシュ -->
         <polygon points="868,344 822,342 822,458 868,463" fill="#000000" stroke-width="1.8" />
         <line x1="845" y1="343" x2="845" y2="460" stroke="#c91010" stroke-width="1.3" />
         <line x1="822" y1="380" x2="868" y2="382" stroke="#c91010" stroke-width="1.3" />
         <line x1="822" y1="418" x2="868" y2="420" stroke="#c91010" stroke-width="1.3" />
-
-        <!-- 右扉・上段Xブレース黒パネル -->
         <polygon points="960,348 876,344 876,464 960,473" fill="#050000" stroke-width="2" />
         <line x1="960" y1="348" x2="876" y2="464" stroke="#9e0c0c" stroke-width="1.2" />
         <line x1="876" y1="344" x2="960" y2="473" stroke="#9e0c0c" stroke-width="1.2" />
-
-        <!-- 右扉・上段右メッシュ枠 -->
         <polygon points="1138,360 968,350 968,474 1138,492" fill="#000000" stroke-width="2.2" />
         <path d="M1136,378 L1064,368 C1052,368 1050,398 1062,402 L1136,418 Z" fill="#050000" stroke-width="1.8" />
         <g stroke="#c91010" stroke-width="1.4">
@@ -1505,54 +1764,37 @@
           <line x1="968" y1="392" x2="1138" y2="404" />
           <line x1="968" y1="434" x2="1138" y2="448" />
         </g>
-
-        <!-- 右扉・下段大メッシュ枠 -->
         <polygon points="1138,512 822,476 822,778 1138,852" fill="#000000" stroke-width="2.4" />
         <g stroke="#cc1111" stroke-width="1.5">
-          <!-- 縦格子 -->
           <line x1="1082" y1="506" x2="1082" y2="839" />
           <line x1="1028" y1="500" x2="1028" y2="826" />
           <line x1="974" y1="493" x2="974" y2="814" />
           <line x1="922" y1="487" x2="922" y2="801" />
           <line x1="872" y1="482" x2="872" y2="790" />
-          <!-- 横格子 -->
           <line x1="822" y1="526" x2="1138" y2="568" />
           <line x1="822" y1="576" x2="1138" y2="624" />
           <line x1="822" y1="626" x2="1138" y2="680" />
           <line x1="822" y1="676" x2="1138" y2="736" />
           <line x1="822" y1="726" x2="1138" y2="792" />
         </g>
-        <!-- 右扉・ハンドル枠 -->
         <rect x="828" y="576" width="42" height="52" rx="8" fill="none" stroke-width="2" />
       </g>
-
-      <!-- 5. 左右の主支柱＆手前に伸びる円筒クッションバー -->
       <g fill="#000000" stroke="#e31414" stroke-width="2.6" stroke-linejoin="round">
-        <!-- 左メイン支柱 -->
         <rect x="326" y="0" width="98" height="900" />
         <path d="M326,282 Q375,274 424,282 L424,322 Q375,316 326,322 Z" />
         <line x1="392" y1="0" x2="392" y2="900" stroke="#8a0a0a" stroke-width="1.3" />
-        <!-- 左ヒンジ -->
         <rect x="424" y="380" width="12" height="52" rx="3" />
         <rect x="424" y="758" width="12" height="52" rx="3" />
-
-        <!-- 右メイン支柱 -->
         <rect x="1176" y="0" width="98" height="900" />
         <path d="M1176,282 Q1225,274 1274,282 L1274,322 Q1225,316 1176,322 Z" />
         <line x1="1208" y1="0" x2="1208" y2="900" stroke="#8a0a0a" stroke-width="1.3" />
-        <!-- 右ヒンジ -->
         <rect x="1164" y="380" width="12" height="52" rx="3" />
         <rect x="1164" y="758" width="12" height="52" rx="3" />
-
-        <!-- 左手前の太い円筒バー＆下部パネル -->
         <polygon points="0,758 364,468 364,900 0,900" fill="#030000" />
         <polygon points="18,622 252,494 252,704 18,864" fill="#000000" stroke="#b80e0e" stroke-width="1.8" />
         <path d="M0,654 L348,402 C368,392 394,422 378,444 L0,762 Z" fill="#050000" stroke-width="2.8" />
         <ellipse cx="364" cy="422" rx="18" ry="24" transform="rotate(-22 364 422)" fill="#050000" stroke-width="2" />
-
-        <!-- 右手前の太い円筒バー＆下部メッシュ -->
         <polygon points="1600,758 1236,468 1236,900 1600,900" fill="#030000" />
-        <!-- 右内壁メッシュ -->
         <g stroke="#a80d0d" stroke-width="1.4">
           <line x1="1282" y1="504" x2="1282" y2="900" />
           <line x1="1328" y1="540" x2="1328" y2="900" />
@@ -1566,37 +1808,14 @@
         <path d="M1600,654 L1252,402 C1232,392 1206,422 1222,444 L1600,762 Z" fill="#050000" stroke-width="2.8" />
         <ellipse cx="1236" cy="422" rx="18" ry="24" transform="rotate(22 1236 422)" fill="#050000" stroke-width="2" />
       </g>
-
-      <!-- 6. 手前中央：ゲートを見据える馬の頭部・両耳・たてがみシルエット -->
       <g fill="#000000" stroke="#e61616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-        <!-- 頭部・耳のベースシルエット（背後の格子を黒で遮蔽） -->
-        <path
-          d="M666,900
-             C662,864 674,824 696,796
-             C668,754 660,694 678,632
-             C704,658 726,698 736,742
-             C752,732 768,718 776,706
-             C776,720 784,728 796,722
-             C804,712 814,704 824,700
-             C816,716 822,728 838,738
-             C848,696 870,656 898,634
-             C916,694 908,754 880,796
-             C906,818 928,846 958,864
-             C934,872 918,870 904,864
-             C920,880 936,892 952,900
-             Z"
-        />
-        <!-- 左耳の内側ライン -->
+        <path d="M666,900 C662,864 674,824 696,796 C668,754 660,694 678,632 C704,658 726,698 736,742 C752,732 768,718 776,706 C776,720 784,728 796,722 C804,712 814,704 824,700 C816,716 822,728 838,738 C848,696 870,656 898,634 C916,694 908,754 880,796 C906,818 928,846 958,864 C934,872 918,870 904,864 C920,880 936,892 952,900 Z" />
         <path d="M682,650 C674,698 680,744 704,778" fill="none" stroke-width="2" />
-        <!-- 右耳の内側ライン -->
         <path d="M894,652 C902,698 896,744 872,778" fill="none" stroke-width="2" />
-        <!-- 頭絡（革ベルト）のアーチライン -->
         <path d="M682,888 C692,814 736,772 790,772 C844,772 886,812 900,888" fill="none" stroke-width="2.6" />
         <path d="M698,892 C710,828 746,792 790,792 C834,792 870,828 882,892" fill="none" stroke-width="2" />
-        <!-- 右へ流れるたてがみの毛束ディテール -->
         <path d="M816,804 C854,796 892,812 926,834" fill="none" stroke-width="2.2" />
         <path d="M832,828 C870,824 908,842 948,862" fill="none" stroke-width="2.2" />
-        <!-- 頭部中央の筋 -->
         <path d="M792,824 C788,850 788,876 790,900" fill="none" stroke-width="1.8" />
       </g>
     </svg>
@@ -1604,7 +1823,7 @@
 
   <!-- アプリ外枠シェル -->
   <div id="appShell" class="app-shell w-full max-w-md rounded-3xl overflow-hidden">
-    <!-- トップバー：蹄鉄Uの Good Luck ロゴ -->
+    <!-- トップバー：蹄鉄Uロゴ ＋ 1月限定「新年占い」ボタン -->
     <header class="app-header px-5 py-3.5 flex items-center justify-between gap-3">
       <h1 class="brand-title" aria-label="Good Luck">
         <span>Good L</span>
@@ -1612,11 +1831,9 @@
           <defs>
             <mask id="horseshoeHoleMask">
               <rect x="0" y="0" width="100" height="108" fill="#ffffff" />
-              <!-- 左側3つの釘穴 -->
               <circle cx="24" cy="46" r="5.2" fill="#000000" />
               <circle cx="20" cy="66" r="5.2" fill="#000000" />
               <circle cx="33" cy="87" r="5.2" fill="#000000" />
-              <!-- 右側3つの釘穴 -->
               <circle cx="76" cy="46" r="5.2" fill="#000000" />
               <circle cx="80" cy="66" r="5.2" fill="#000000" />
               <circle cx="67" cy="87" r="5.2" fill="#000000" />
@@ -1652,12 +1869,21 @@
         </svg>
         <span>ck</span>
       </h1>
+
+      <!-- 1月中のみ表示される新年占いボタン（何度でも開き直せる） -->
+      <button
+        id="newYearHeaderBtn"
+        type="button"
+        class="newyear-header-btn hidden px-3 py-1.5 rounded-full text-xs font-extrabold tracking-wide flex items-center gap-1"
+      >
+        <span aria-hidden="true">🎍</span>
+        <span>新年占い</span>
+      </button>
     </header>
 
     <main class="p-3 sm:p-3.5 space-y-3.5">
       <!-- メイン設定カード -->
       <section class="section-card rounded-2xl overflow-hidden">
-        <!-- カードヘッダー：左「レース・買い目設定」／右「Proモード（Pro時は緑の通常モード）」 -->
         <div class="card-header px-4 py-3 flex items-center justify-between gap-2">
           <span class="font-extrabold text-[15px] tracking-tight">レース・買い目設定</span>
           <button
@@ -1670,7 +1896,7 @@
         </div>
 
         <div class="p-3.5 space-y-3.5">
-          <!-- 出走頭数カード（余計な補足文なし） -->
+          <!-- 出走頭数カード -->
           <div class="inner-white-box rounded-2xl p-3.5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-[15px]">出走頭数</span>
@@ -1684,12 +1910,10 @@
               </div>
             </div>
 
-            <!-- 5〜24頭スライダー -->
             <div class="px-0.5 py-1">
               <input id="horseSlider" type="range" min="5" max="24" value="16" class="horse-slider" aria-label="出走頭数" />
             </div>
 
-            <!-- クイック選択 4ボタン -->
             <div class="grid grid-cols-4 gap-2">
               <button type="button" data-count="16" class="quick-count-btn is-selected rounded-xl py-2 px-1 text-center">
                 <div class="text-xs font-extrabold">16頭</div>
@@ -1708,7 +1932,7 @@
             </div>
           </div>
 
-          <!-- Proモード限定：レース条件（4連プルダウン＋コース傾向自動判定） -->
+          <!-- Proモード限定：レース条件 -->
           <div class="pro-only-box inner-white-box rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-red-400 tracking-wide">レース条件</span>
@@ -1718,7 +1942,6 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <!-- 1) 場所 -->
               <div>
                 <label for="venueSelect" class="block text-[11px] font-bold text-slate-300 mb-1">場所</label>
                 <select id="venueSelect" class="pro-select">
@@ -1759,7 +1982,6 @@
                 </select>
               </div>
 
-              <!-- 2) コース -->
               <div>
                 <label for="surfaceSelect" class="block text-[11px] font-bold text-slate-300 mb-1">コース</label>
                 <select id="surfaceSelect" class="pro-select">
@@ -1769,7 +1991,6 @@
                 </select>
               </div>
 
-              <!-- 3) 距離（昇順固定） -->
               <div>
                 <label for="distanceSelect" class="block text-[11px] font-bold text-slate-300 mb-1">距離</label>
                 <select id="distanceSelect" class="pro-select">
@@ -1793,7 +2014,6 @@
                 </select>
               </div>
 
-              <!-- 4) 馬場 -->
               <div>
                 <label for="trackCondSelect" class="block text-[11px] font-bold text-slate-300 mb-1">馬場</label>
                 <select id="trackCondSelect" class="pro-select">
@@ -1808,7 +2028,7 @@
             <p id="courseBiasNote" class="text-[11px] font-bold text-slate-300 leading-snug"></p>
           </div>
 
-          <!-- 生成モード切替タブ（見出しラベル無し・Pro時は2列） -->
+          <!-- 生成モード切替タブ -->
           <div id="modeTabsGrid" class="mode-tabs-wrap rounded-2xl p-1 grid grid-cols-3 gap-1">
             <button type="button" data-mode="random" class="mode-tab-btn is-selected rounded-xl py-2.5 text-xs font-extrabold text-center">
               完全ランダム
@@ -1832,7 +2052,7 @@
             <div id="fixedHorsesGrid" class="grid grid-cols-6 gap-1.5"></div>
           </div>
 
-          <!-- 生年月日占いパネル（通常モードのみ・未入力時の案内文は一切出さない） -->
+          <!-- 生年月日占いパネル（通常モードのみ） -->
           <div id="fortuneModePanel" class="hidden inner-white-box rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center gap-2">
               <label for="birthdayInput" class="text-xs font-extrabold shrink-0">生年月日</label>
@@ -1858,7 +2078,6 @@
               </div>
             </div>
 
-            <!-- 有効な8桁(yyyy/mm/dd)が入力されたときのみ表示する占い結果ボックス -->
             <div id="fortuneResultBox" class="hidden rounded-xl p-3 bg-gradient-to-r from-amber-500/15 via-emerald-600/10 to-amber-500/15 border border-amber-500/40 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold tracking-wide text-[#0f3d29]">勝負馬番</span>
@@ -1869,17 +2088,17 @@
             </div>
           </div>
 
-          <!-- 右寄せ「初期設定に戻す」（左ラベルなし） -->
+          <!-- 右寄せ「初期設定に戻す」 -->
           <div class="flex items-center justify-end pt-0.5">
             <button id="resetQuantitiesBtn" type="button" class="reset-link text-xs font-extrabold text-[#145337] hover:opacity-80 transition">
               初期設定に戻す
             </button>
           </div>
 
-          <!-- 全7券種リスト（単勝・複勝最上段、ガンバレ券なし、左スライド非表示対応） -->
+          <!-- 全7券種リスト -->
           <div id="betCardsContainer" class="space-y-2.5"></div>
 
-          <!-- Good Luck の少し右上：消した券種を復活させる緑の丸い「＋」ボタン＆プルダウン -->
+          <!-- 消した券種を復活させる緑の丸い「＋」ボタン＆プルダウン＋GOOD-LUCKボタン -->
           <div class="pt-1 space-y-2.5">
             <div id="restoreFabRow" class="hidden flex justify-end relative">
               <button
@@ -1893,14 +2112,12 @@
                 </svg>
               </button>
 
-              <!-- 復活プルダウンメニュー -->
               <div
                 id="restoreDropdown"
                 class="restore-menu-box hidden absolute right-0 bottom-14 z-30 w-52 rounded-2xl bg-white border border-slate-200 shadow-xl p-1.5 space-y-1"
               ></div>
             </div>
 
-            <!-- Good Luck 生成ボタン（投票券「GOOD-LUCK」スタンプ再現） -->
             <button
               id="generateBtn"
               type="button"
@@ -1935,7 +2152,7 @@
         </div>
       </section>
 
-      <!-- 買い目（投票メモ）＆即PAT連携カード（金額・点数表記・余計なタイトルや説明文なし） -->
+      <!-- 買い目（投票メモ）＆即PAT連携カード -->
       <section id="resultsSection" class="section-card rounded-2xl overflow-hidden">
         <div class="card-header px-4 py-3 flex items-center justify-between">
           <span class="font-extrabold text-[15px]">買い目</span>
@@ -1951,7 +2168,6 @@
             </p>
           </div>
 
-          <!-- アクションボタン：メモをコピー ＆ コピーして即PATを開く -->
           <div id="patActionsRow" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
             <button
               id="copyMemoBtn"
@@ -1970,11 +2186,175 @@
             </button>
           </div>
 
-          <!-- クリップボード転送用の非表示テキストエリア -->
           <textarea id="hiddenClipboardArea" class="sr-only" tabindex="-1" aria-hidden="true" readonly></textarea>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- 1月限定：新年競馬おみくじモーダル（生年月日占いとは完全別枠） -->
+  <div id="newYearModal" class="newyear-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="newYearModalTitle">
+    <div class="newyear-modal-card">
+      <!-- モーダルヘッダー -->
+      <div class="newyear-modal-header px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div id="newYearSubtitle" class="text-[10px] font-extrabold text-amber-200 tracking-widest">
+            HAPPY NEW YEAR
+          </div>
+          <h2 id="newYearModalTitle" class="text-base font-black tracking-tight flex items-center gap-1.5">
+            <span aria-hidden="true">🎍</span>
+            <span><span id="newYearTitleYear">2027</span>年 新年競馬おみくじ</span>
+          </h2>
+        </div>
+        <button
+          id="newYearCloseBtn"
+          type="button"
+          aria-label="閉じる"
+          class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-amber-100 text-base font-black flex items-center justify-center transition shrink-0"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- コンテンツ領域 -->
+      <div class="p-4 space-y-3.5">
+        <!-- ① レース前：7頭立て出走馬選びビュー（大吉〜大凶の7ランク対応） -->
+        <div id="newYearIntroView" class="space-y-3">
+          <div class="text-center space-y-1">
+            <p class="text-[10px] font-extrabold text-amber-700 tracking-widest uppercase">New Year Special Race</p>
+            <p class="text-base font-black leading-snug">
+              1頭選んで出走させよう！
+            </p>
+            <p class="text-[11px] font-bold opacity-75">
+              1着(大吉)〜7着(大凶)の7頭立て。着順が今年の運勢に！
+            </p>
+          </div>
+
+          <div id="newYearHorseGrid" class="grid grid-cols-2 gap-1.5"></div>
+
+          <div class="space-y-2 pt-1 text-center">
+            <button
+              id="newYearDrawBtn"
+              type="button"
+              disabled
+              class="newyear-draw-btn w-full rounded-2xl py-3 px-4 text-sm font-black tracking-wide shadow-md"
+            >
+              馬を1頭選んでください
+            </button>
+            <button
+              id="newYearSkipBtn"
+              type="button"
+              class="text-xs font-bold opacity-65 hover:opacity-100 underline py-1"
+            >
+              あとで見る（買い目へ）
+            </button>
+          </div>
+        </div>
+
+        <!-- ② レース実況ビュー（選んだ1頭が実際に7頭で競争！） -->
+        <div id="newYearRaceView" class="hidden space-y-2.5">
+          <div id="newYearCommentary" class="newyear-commentary-bar">
+            ゲートが開いた！7頭一斉にスタート！
+          </div>
+
+          <div id="newYearTrackLanes" class="newyear-race-board"></div>
+
+          <div class="flex items-center justify-between text-[10px] font-bold opacity-75 px-0.5">
+            <span>START</span>
+            <button
+              id="newYearSkipRaceBtn"
+              type="button"
+              class="underline hover:opacity-100 font-extrabold"
+            >
+              結果をすぐ見る
+            </button>
+            <span>GOAL</span>
+          </div>
+        </div>
+
+        <!-- ③ レース後：おみくじ結果ビュー -->
+        <div id="newYearResultView" class="hidden space-y-3 newyear-result-reveal">
+          <!-- 出走馬と着順ミニバッジ -->
+          <div id="newYearFinishBadgeWrap" class="hidden text-center">
+            <span id="newYearFinishBadge" class="newyear-finish-banner"></span>
+          </div>
+
+          <!-- ランク朱印 -->
+          <div class="text-center pt-0.5">
+            <div id="newYearRankStamp" class="newyear-rank-stamp">
+              <span id="newYearRankTag" class="text-[10px] font-black tracking-widest opacity-80">万馬券覚醒</span>
+              <span id="newYearRankMain" class="text-3xl font-black tracking-widest leading-none mt-1">大吉</span>
+            </div>
+          </div>
+
+          <!-- 総合運勢 -->
+          <p id="newYearSummary" class="text-xs font-bold leading-relaxed text-center px-1"></p>
+
+          <!-- 結果カード群：金杯運（上段）→ 推し券種・ラッキー騎手（2列）→ 勝負重賞（下段強調） -->
+          <div class="space-y-2">
+            <div class="newyear-info-tile p-2.5 text-center">
+              <div class="text-[10px] font-extrabold opacity-65">金杯・開幕運</div>
+              <div id="newYearKimpai" class="text-xs font-black mt-0.5"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="newyear-info-tile p-2.5 text-center">
+                <div class="text-[10px] font-extrabold opacity-65">推し券種</div>
+                <div id="newYearBetType" class="text-sm font-black mt-0.5"></div>
+              </div>
+              <div class="newyear-info-tile p-2.5 text-center">
+                <div class="text-[10px] font-extrabold opacity-65">ラッキー騎手</div>
+                <div id="newYearJockey" class="text-sm font-black mt-0.5 truncate"></div>
+              </div>
+            </div>
+
+            <div class="newyear-race-tile p-3 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold text-amber-700 tracking-wide">今年の勝負重賞</span>
+                <span id="newYearRaceDateNote" class="text-[10px] font-bold opacity-65 tabular-nums"></span>
+              </div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <span id="newYearRaceGrade" class="newyear-grade-badge grade-g1">GⅠ</span>
+                <span id="newYearRaceName" class="text-base font-black leading-tight"></span>
+              </div>
+              <div id="newYearRaceInfo" class="text-[11px] font-bold opacity-75"></div>
+            </div>
+          </div>
+
+          <!-- 締めの一言 -->
+          <p id="newYearCloser" class="pt-2 border-t border-amber-500/35 text-center text-xs font-black tracking-wide"></p>
+
+          <!-- アクションボタン -->
+          <div class="space-y-2 pt-0.5">
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                id="newYearCopyBtn"
+                type="button"
+                class="w-full rounded-xl py-2.5 px-3 text-xs font-extrabold border border-amber-500/50 bg-white/90 text-slate-900 hover:opacity-90 transition"
+              >
+                結果をコピー
+              </button>
+              <button
+                id="newYearDoneBtn"
+                type="button"
+                class="newyear-draw-btn w-full rounded-xl py-2.5 px-3 text-xs font-black"
+              >
+                買い目を作る
+              </button>
+            </div>
+            <div class="text-center pt-0.5">
+              <button
+                id="newYearRedrawBtn"
+                type="button"
+                class="text-[11px] font-bold opacity-65 hover:opacity-100 underline"
+              >
+                もう一度レースして占う
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1982,6 +2362,7 @@
       "use strict";
 
       const STORAGE_STATE_KEY = "good_luck_baseline_state_v1";
+      const STORAGE_NEWYEAR_KEY = "good_luck_newyear_omikuji_v1";
 
       // 全7券種・順序完全固定（単勝・複勝が最上段、ガンバレ券は廃止）
       const BET_TYPES = [
@@ -2022,7 +2403,10 @@
         { name: "射手座" }
       ];
 
-      // メリハリのある日替わり運勢（撤退勧告／人気馬信頼／堅実／穴狙い／直感／一点集中）
+      // 十二支リスト（西暦から自動算出：2027年は未年）
+      const ETO_LIST = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+
+      // メリハリのある日替わり運勢
       const DAILY_FORTUNE_PATTERNS = [
         { type: "skip", text: "お前は今日、運勢が悪いから買うな。財布を閉じてレースを見るだけにしろ。" },
         { type: "skip", text: "今日は逆神フラグが立っている。下手に手を出すと火傷するぞ、見（ケン）に回れ。" },
@@ -2041,7 +2425,7 @@
         { type: "focus", text: "保険の押さえ馬券は全部削れ。信じられる本線だけに資金を集中させろ。" }
       ];
 
-      // トップ騎手データ（実在の生年月日から当日の運勢シンクロを同条件で判定・馬番や馬場には触れない）
+      // トップ騎手データ（実在の生年月日から当日の運勢シンクロを判定）
       const JOCKEY_PROFILES = [
         { name: "C.ルメール", year: 1979, month: 5, day: 20, line: "C.ルメールと運勢のシンクロ率脅威の120%。お前は今日からC.ルメールとして生きろ。お前は今日、ルメールを買え。" },
         { name: "武豊", year: 1969, month: 3, day: 15, line: "武豊と運勢のシンクロ率脅威の120%。お前は今日から武豊として生きろ。レジェンドの風に乗って、お前は今日、武豊を買え。" },
@@ -2072,7 +2456,7 @@
         "信じた馬と自分を最後まで貫け。"
       ];
 
-      // 「今日は買うな（見送り）」の日専用のポジティブな締めの一言
+      // 「今日は買うな」の日専用のポジティブな締めの一言
       const SKIP_POSITIVE_CLOSERS = [
         "見送る勇気も、一流の勝負勘だ。",
         "今日は力を蓄えろ。次の大勝負はお前のものだ。",
@@ -2080,7 +2464,137 @@
         "財布を守った今日が、次の快勝をつくる。"
       ];
 
-      // アプリ状態
+      // 1月限定：新年おみくじ用ラッキー騎手リスト
+      const NEW_YEAR_JOCKEYS = [
+        "C.ルメール", "武豊", "川田将雅", "戸崎圭太", "M.デムーロ",
+        "C.デムーロ", "J.モレイラ", "横山典弘", "横山武史",
+        "岩田康誠", "岩田望来", "坂井瑠星", "松山弘平"
+      ];
+
+      // 2027年日程準拠の主要重賞・GⅠ（30レース）
+      const NEW_YEAR_GRADED_RACES = [
+        { name: "中山金杯", grade: "GⅢ", season: "1月上旬", course: "中山・芝2000m" },
+        { name: "京都金杯", grade: "GⅢ", season: "1月上旬", course: "京都・芝1600m" },
+        { name: "AJCC", grade: "GⅡ", season: "1月下旬", course: "中山・芝2200m" },
+        { name: "フェブラリーS", grade: "GⅠ", season: "2月下旬", course: "東京・ダ1600m" },
+        { name: "金鯱賞", grade: "GⅡ", season: "3月中旬", course: "中京・芝2000m" },
+        { name: "高松宮記念", grade: "GⅠ", season: "3月下旬", course: "中京・芝1200m" },
+        { name: "大阪杯", grade: "GⅠ", season: "4月上旬", course: "阪神・芝2000m" },
+        { name: "桜花賞", grade: "GⅠ", season: "4月上旬", course: "阪神・芝1600m" },
+        { name: "中山グランドジャンプ", grade: "J・GⅠ", season: "4月中旬", course: "中山・障4250m" },
+        { name: "皐月賞", grade: "GⅠ", season: "4月中旬", course: "中山・芝2000m" },
+        { name: "天皇賞（春）", grade: "GⅠ", season: "5月上旬", course: "京都・芝3200m" },
+        { name: "NHKマイルC", grade: "GⅠ", season: "5月上旬", course: "東京・芝1600m" },
+        { name: "ヴィクトリアマイル", grade: "GⅠ", season: "5月中旬", course: "東京・芝1600m" },
+        { name: "オークス", grade: "GⅠ", season: "5月下旬", course: "東京・芝2400m" },
+        { name: "日本ダービー", grade: "GⅠ", season: "5月下旬", course: "東京・芝2400m" },
+        { name: "安田記念", grade: "GⅠ", season: "6月上旬", course: "東京・芝1600m" },
+        { name: "宝塚記念", grade: "GⅠ", season: "6月中旬", course: "阪神・芝2200m" },
+        { name: "七夕賞", grade: "GⅢ", season: "7月中旬", course: "福島・芝2000m" },
+        { name: "札幌記念", grade: "GⅡ", season: "8月下旬", course: "札幌・芝2000m" },
+        { name: "新潟記念", grade: "GⅢ", season: "8月下旬", course: "新潟・芝2000m" },
+        { name: "スプリンターズS", grade: "GⅠ", season: "9月下旬", course: "中山・芝1200m" },
+        { name: "秋華賞", grade: "GⅠ", season: "10月中旬", course: "京都・芝2000m" },
+        { name: "菊花賞", grade: "GⅠ", season: "10月下旬", course: "京都・芝3000m" },
+        { name: "天皇賞（秋）", grade: "GⅠ", season: "10月下旬", course: "東京・芝2000m" },
+        { name: "エリザベス女王杯", grade: "GⅠ", season: "11月中旬", course: "京都・芝2200m" },
+        { name: "マイルCS", grade: "GⅠ", season: "11月下旬", course: "京都・芝1600m" },
+        { name: "ジャパンC", grade: "GⅠ", season: "11月下旬", course: "東京・芝2400m" },
+        { name: "チャンピオンズC", grade: "GⅠ", season: "12月上旬", course: "中京・ダ1800m" },
+        { name: "阪神JF", grade: "GⅠ", season: "12月中旬", course: "阪神・芝1600m" },
+        { name: "有馬記念", grade: "GⅠ", season: "12月下旬", course: "中山・芝2500m" }
+      ];
+
+      // 1月限定：新年競馬おみくじ（7種類：レースの1着〜7着に1対1で対応）
+      const NEW_YEAR_OMIKUJI_POOL = [
+        {
+          rank: "大吉",
+          tag: "万馬券覚醒",
+          isKyo: false,
+          isDaikyo: false,
+          summary: "見事1着ゴール！今年は追い風びゅんびゅんの一年。迷ったときは強気に踏み込んだ馬が突き抜ける。開幕から堂々と勝ちにいけ。",
+          kimpai: "絶好調！開幕ダッシュ決まる",
+          closer: "今年は主役になれ。自信を持って張れ。"
+        },
+        {
+          rank: "中吉",
+          tag: "堅実飛躍",
+          isKyo: false,
+          isDaikyo: false,
+          summary: "惜しい2着だが安定感は抜群！焦って点数を広げず、軸をしっかり絞って戦えば年間収支は右肩上がりだ。",
+          kimpai: "好スタート！本線重視で吉",
+          closer: "軸さえブレなければ、勝利はついてくる。"
+        },
+        {
+          rank: "吉",
+          tag: "順風満帆",
+          isKyo: false,
+          isDaikyo: false,
+          summary: "堂々の3着馬券圏内！無理をしなければしっかり結果が出る一年。勝負するレースを厳選し、楽しむ余裕が福を呼ぶ。",
+          kimpai: "まずまず。手堅くいけばプラス",
+          closer: "冷静な判断こそ、最強の武器になる。"
+        },
+        {
+          rank: "小吉",
+          tag: "じわじわ上昇",
+          isKyo: false,
+          isDaikyo: false,
+          summary: "掲示板入りの4着！前半は様子見、春以降から一気にエンジンがかかるスロースターター型。勝機が来るのをじっくり待て。",
+          kimpai: "力試し程度に軽く楽しむのが吉",
+          closer: "焦るな。最高の波はこれからやってくる。"
+        },
+        {
+          rank: "末吉",
+          tag: "後半大逆転",
+          isKyo: false,
+          isDaikyo: false,
+          summary: "粘りの5着フィニッシュ。年初は波乱含みだが、秋GⅠシリーズで特大の反撃チャンスあり。外れてもメモを取って次走に活かせ。",
+          kimpai: "無理せず静観も立派な作戦",
+          closer: "最後に笑うのはお前だ。秋を見据えろ。"
+        },
+        {
+          rank: "凶",
+          tag: "逆神警報",
+          isKyo: true,
+          isDaikyo: false,
+          summary: "悔しい6着…逆神フラグ点灯！ただし裏を返せば「迷って消した馬」が爆走する特大の逆転余地あり。買い目を反転させれば大化けするかも？",
+          kimpai: "見（ケン）か超少額で様子見",
+          closer: "まずは厄払い。冷静さを取り戻せ。"
+        },
+        {
+          rank: "大凶",
+          tag: "特大厄払い",
+          isKyo: true,
+          isDaikyo: true,
+          summary: "まさかの最下位7着！ここで今年分の厄を全部落とし切ったと考えろ。春までは財布を固く守り、ここぞの一撃で倍返しを狙え。",
+          kimpai: "完全に見（ケン）推奨！運気を温存",
+          closer: "底まで落ちたらあとは上がるだけだ。"
+        }
+      ];
+
+      // 新年レース出走馬（7頭立て・JRA 1〜7枠カラー連動）
+      const NEW_YEAR_RACE_HORSES = [
+        { num: 1, name: "ハツヒノデ", runStyle: "front" },
+        { num: 2, name: "クロガネ", runStyle: "stalker" },
+        { num: 3, name: "アカフジ", runStyle: "closer" },
+        { num: 4, name: "カチボシ", runStyle: "front" },
+        { num: 5, name: "コガネマル", runStyle: "deep" },
+        { num: 6, name: "マツカゼ", runStyle: "stalker" },
+        { num: 7, name: "フクキタル", runStyle: "closer" }
+      ];
+
+      // 走るミニ馬SVGシルエット
+      const NEW_YEAR_HORSE_SVG = `
+        <svg class="w-4 h-3.5 shrink-0" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true">
+          <path d="M6 8.5C3.5 8 1.8 9.2 1 11.4c1.6-.5 3.3-.6 4.7-.1L6 8.5z" opacity="0.85"/>
+          <path d="M6.2 8.8c0-1.6 1.8-2.8 4.4-2.8h5.5c1.1 0 2-.5 2.6-1.4l1.5-2.2c.3-.4.8-.6 1.3-.4l1.1.4-.5 1.3 2.5 1.6c.5.3.7 1 .4 1.5l-.4.7c-.3.5-.9.7-1.5.5l-2.4-.9-1.2 2.4c-.4.9-.8 1.8-.8 2.6v.5c0 .9-.7 1.6-1.6 1.6H9.8c-2 0-3.6-1.2-3.6-2.8V8.8z"/>
+          <path d="M18 11.6l3.4 2.2 2.1 4.4c.2.5 0 1.1-.5 1.3-.5.2-1.1 0-1.3-.5l-1.8-3.8-2.9-1.9 1-1.7z"/>
+          <path d="M8.5 12l-2.6 3.6-2.6 2.2c-.4.4-.5 1-.1 1.4.4.4 1 .5 1.4.1l3-2.5 2.7-3.8-1.8-1z"/>
+          <path d="M15.4 12.6l.6 6.2c.1.6-.3 1.1-.9 1.1-.6.1-1.1-.3-1.1-.9l-.5-6.2 1.9-.2z" opacity="0.82"/>
+        </svg>
+      `;
+
+      // アプリ本体状態
       const state = {
         proMode: false,
         horseCount: 16,
@@ -2102,13 +2616,27 @@
           trio: 0,
           trifecta: 0
         },
-        hiddenBets: [], // 左スライドで非表示にした券種ID
-        tickets: []     // 生成済み買い目 [{ betId, picks: number[], checked: boolean }]
+        hiddenBets: [],
+        tickets: []
+      };
+
+      // 新年占いの内部状態（生年月日占いとは完全独立）
+      let newYearState = {
+        year: null,
+        seenYear: null,
+        drawCount: 0,
+        result: null,
+        selectedHorse: null,
+        isDrawing: false,
+        raceAnimId: null,
+        raceTimerId: null,
+        pendingResult: null
       };
 
       // DOM参照
       const el = {
         appShell: document.getElementById("appShell"),
+        newYearHeaderBtn: document.getElementById("newYearHeaderBtn"),
         proToggleBtn: document.getElementById("proToggleBtn"),
         horseDecBtn: document.getElementById("horseDecBtn"),
         horseIncBtn: document.getElementById("horseIncBtn"),
@@ -2143,10 +2671,41 @@
         copyMemoBtn: document.getElementById("copyMemoBtn"),
         openPatBtn: document.getElementById("openPatBtn"),
         copyToastBadge: document.getElementById("copyToastBadge"),
-        hiddenClipboardArea: document.getElementById("hiddenClipboardArea")
+        hiddenClipboardArea: document.getElementById("hiddenClipboardArea"),
+        // 新年おみくじモーダルDOM
+        newYearModal: document.getElementById("newYearModal"),
+        newYearTitleYear: document.getElementById("newYearTitleYear"),
+        newYearSubtitle: document.getElementById("newYearSubtitle"),
+        newYearCloseBtn: document.getElementById("newYearCloseBtn"),
+        newYearIntroView: document.getElementById("newYearIntroView"),
+        newYearHorseGrid: document.getElementById("newYearHorseGrid"),
+        newYearDrawBtn: document.getElementById("newYearDrawBtn"),
+        newYearSkipBtn: document.getElementById("newYearSkipBtn"),
+        newYearRaceView: document.getElementById("newYearRaceView"),
+        newYearCommentary: document.getElementById("newYearCommentary"),
+        newYearTrackLanes: document.getElementById("newYearTrackLanes"),
+        newYearSkipRaceBtn: document.getElementById("newYearSkipRaceBtn"),
+        newYearResultView: document.getElementById("newYearResultView"),
+        newYearFinishBadgeWrap: document.getElementById("newYearFinishBadgeWrap"),
+        newYearFinishBadge: document.getElementById("newYearFinishBadge"),
+        newYearRankStamp: document.getElementById("newYearRankStamp"),
+        newYearRankTag: document.getElementById("newYearRankTag"),
+        newYearRankMain: document.getElementById("newYearRankMain"),
+        newYearSummary: document.getElementById("newYearSummary"),
+        newYearKimpai: document.getElementById("newYearKimpai"),
+        newYearBetType: document.getElementById("newYearBetType"),
+        newYearJockey: document.getElementById("newYearJockey"),
+        newYearRaceDateNote: document.getElementById("newYearRaceDateNote"),
+        newYearRaceGrade: document.getElementById("newYearRaceGrade"),
+        newYearRaceName: document.getElementById("newYearRaceName"),
+        newYearRaceInfo: document.getElementById("newYearRaceInfo"),
+        newYearCloser: document.getElementById("newYearCloser"),
+        newYearCopyBtn: document.getElementById("newYearCopyBtn"),
+        newYearDoneBtn: document.getElementById("newYearDoneBtn"),
+        newYearRedrawBtn: document.getElementById("newYearRedrawBtn")
       };
 
-      // ================= localStorage 保存・復元 =================
+      // ================= localStorage 保存・復元（本体） =================
       function saveState() {
         try {
           const payload = {
@@ -2162,7 +2721,7 @@
           };
           localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(payload));
         } catch (err) {
-          // プライベートブラウズ等でストレージ制限がある場合もアプリ動作を止めない
+          // ストレージ制限時もアプリ動作を継続
         }
       }
 
@@ -2224,7 +2783,7 @@
       function getBracketNumber(horseNum, totalHorses) {
         if (totalHorses <= 8) return Math.min(8, Math.max(1, horseNum));
         const basePerBracket = Math.floor(totalHorses / 8);
-        const extraBrackets = totalHorses % 8; // 外枠（8枠側）から1頭ずつ増えるJRA準拠ルール
+        const extraBrackets = totalHorses % 8;
         let cursor = 0;
         for (let b = 1; b <= 8; b++) {
           const countInBracket = basePerBracket + (b > 8 - extraBrackets ? 1 : 0);
@@ -2242,7 +2801,7 @@
         return `<span class="${cls}" style="background:${st.bg};color:${st.text};border:${borderW} solid ${st.border};">${horseNum}</span>`;
       }
 
-      // ================= Proモード：コース傾向判定＆抽選重み =================
+      // ================= Proモード：コース傾向判定 =================
       function analyzeCourseBias() {
         const { venue, surface, distance, trackCond } = state.proCond;
         const smallTightTracks = ["中山", "福島", "小倉", "札幌", "函館", "浦和", "川崎", "園田", "笠松", "金沢", "高知", "佐賀", "水沢", "姫路"];
@@ -2303,7 +2862,7 @@
         el.courseBiasNote.textContent = info.note;
       }
 
-      // ================= 生年月日占い（JST日付・8桁入力・未入力時は完全非表示） =================
+      // ================= JST日付・生年月日占い =================
       function getJstToday() {
         const parts = new Intl.DateTimeFormat("en-CA", {
           timeZone: "Asia/Tokyo",
@@ -2317,6 +2876,11 @@
           month: Number(map.month),
           day: Number(map.day)
         };
+      }
+
+      function getJapaneseZodiacYear(year) {
+        const idx = ((year - 4) % 12 + 12) % 12;
+        return ETO_LIST[idx];
       }
 
       function formatBirthdayDigits(rawValue) {
@@ -2370,7 +2934,6 @@
         return ZODIAC_DATA[11];
       }
 
-      // 任意の生年月日とJST当日から日替わりシード＆メインラッキー馬番を算出（騎手との相性判定にも共通使用）
       function calcDailyBirthdaySeed(bday, today) {
         return Math.abs(
           bday.year * 10007 +
@@ -2387,7 +2950,6 @@
         return (s % horseCount) + 1;
       }
 
-      // 生年月日＋JST当日から勝負馬番2頭・日替わり運勢・騎手ラッキーナンバー一致・締めの一言を算出
       function computeFortuneData(parsedBday) {
         if (!parsedBday) return null;
         const today = getJstToday();
@@ -2404,7 +2966,6 @@
         const patternIdx = (seed + parsedBday.month * 11 + today.day * 5) % DAILY_FORTUNE_PATTERNS.length;
         const pattern = DAILY_FORTUNE_PATTERNS[patternIdx];
 
-        // 「買うな」の日以外で、トップ騎手と当日の運勢ナンバーがシンクロしたか判定（表示文では馬番・馬場に触れない）
         let jockeyMatchText = "";
         if (pattern.type !== "skip") {
           const matchedJockeys = JOCKEY_PROFILES.filter(
@@ -2437,7 +2998,6 @@
 
         const parsed = parseValidBirthday(el.birthdayInput.value);
         if (!parsed) {
-          // 未入力・入力途中は案内文を一切出さずボックスごと完全非表示にする
           el.fortuneResultBox.classList.add("hidden");
           el.fortuneLuckyBadges.innerHTML = "";
           el.birthdayFortuneSummary.textContent = "";
@@ -2493,7 +3053,6 @@
           btn.classList.toggle("is-selected", c === state.horseCount);
         });
 
-        // 出走頭数を超えた固定馬番を整理
         state.fixedHorses = state.fixedHorses.filter((n) => n <= state.horseCount);
         renderFixedHorsesGrid();
         updateFortuneUI();
@@ -2526,13 +3085,13 @@
         el.fixedHorsesGrid.innerHTML = html.join("");
       }
 
-      // ================= 7券種リスト＆左スライド非表示＆緑丸＋復活 =================
+      // ================= 7券種リスト＆左スライド非表示＆復活 =================
       function attachSwipeToHide(wrapEl, cardEl, betId) {
         let startX = 0;
         let startY = 0;
         let currentDX = 0;
         let dragging = false;
-        let directionLocked = null; // "horizontal" | "vertical" | null
+        let directionLocked = null;
 
         function onStart(clientX, clientY, target) {
           if (target && target.closest("button")) return;
@@ -2559,7 +3118,6 @@
             cancelableEvent.preventDefault();
           }
 
-          // 左方向のみスライド許容
           currentDX = Math.min(0, Math.max(-240, dx));
           cardEl.classList.add("no-anim");
           wrapEl.classList.toggle("is-swiping", currentDX < -10);
@@ -2585,7 +3143,6 @@
           currentDX = 0;
         }
 
-        // タッチ操作
         cardEl.addEventListener("touchstart", (e) => {
           if (e.touches.length !== 1) return;
           onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
@@ -2599,7 +3156,6 @@
         cardEl.addEventListener("touchend", onEnd);
         cardEl.addEventListener("touchcancel", onEnd);
 
-        // PCマウス左ドラッグ操作
         cardEl.addEventListener("mousedown", (e) => {
           if (e.button !== 0) return;
           onStart(e.clientX, e.clientY, e.target);
@@ -2705,7 +3261,6 @@
           weights[h] = 1.0;
         }
 
-        // Proモード時のコース傾向を緩やかに反映
         if (state.proMode) {
           const { biasType } = analyzeCourseBias();
           for (let h = 1; h <= state.horseCount; h++) {
@@ -2722,7 +3277,6 @@
           }
         }
 
-        // 通常モード＆生年月日占い選択時、有効な8桁生年月日があれば勝負馬番に重みを反映
         if (!state.proMode && state.mode === "fortune") {
           const parsed = parseValidBirthday(state.birthday);
           if (parsed) {
@@ -2758,7 +3312,6 @@
         const allPool = [];
         for (let h = 1; h <= state.horseCount; h++) allPool.push(h);
 
-        // ラッキー固定モード時は選択した固定馬番を優先採用
         if (state.mode === "fixed" && state.fixedHorses.length > 0) {
           const shuffledFixed = [...state.fixedHorses].sort(() => Math.random() - 0.5);
           for (let i = 0; i < shuffledFixed.length && chosen.length < k; i++) {
@@ -2833,7 +3386,6 @@
           }
         });
 
-        // 同一券種内で見やすく番号順整列
         generated.sort((a, b) => {
           const orderA = BET_TYPES.findIndex((bt) => bt.id === a.betId);
           const orderB = BET_TYPES.findIndex((bt) => bt.id === b.betId);
@@ -2845,7 +3397,6 @@
         });
 
         state.tickets = generated;
-
         saveState();
         renderTicketsUI();
         showFeedback("");
@@ -2853,8 +3404,7 @@
         document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      // ================= 買い目（投票メモ）＆コピー文字列生成 =================
-      // タイトル行・「（1点）」表記・チェック説明文・金額表記は一切出さない
+      // ================= 買い目（投票メモ）＆コピー =================
       function buildCleanCopyText() {
         if (!state.tickets || state.tickets.length === 0) return "";
         const blocks = [];
@@ -2931,11 +3481,9 @@
         el.patActionsRow.classList.remove("hidden");
       }
 
-      // ================= クリップボードコピー（iFrame互換 execCommand 対応） =================
-      function copyMemoToClipboard() {
-        const text = buildCleanCopyText();
+      // 汎用クリップボードコピー（iFrame互換 execCommand 対応）
+      function copyRawText(text) {
         if (!text) return false;
-
         el.hiddenClipboardArea.value = text;
         el.hiddenClipboardArea.classList.remove("sr-only");
         el.hiddenClipboardArea.select();
@@ -2948,18 +3496,24 @@
           copied = false;
         }
         el.hiddenClipboardArea.classList.add("sr-only");
-        window.getSelection().removeAllRanges();
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
 
         if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
+        return true;
+      }
+
+      function copyMemoToClipboard() {
+        const text = buildCleanCopyText();
+        if (!copyRawText(text)) return false;
 
         el.copyToastBadge.classList.remove("hidden");
         clearTimeout(copyMemoToClipboard._timer);
         copyMemoToClipboard._timer = setTimeout(() => {
           el.copyToastBadge.classList.add("hidden");
         }, 1800);
-
         return true;
       }
 
@@ -2967,16 +3521,454 @@
         el.feedbackMsg.textContent = msg;
       }
 
+      // ================= 1月限定：新年競馬おみくじ（年1回自動表示＋7頭立てミニレース） =================
+      function saveNewYearData() {
+        try {
+          const payload = {
+            year: newYearState.year,
+            seenYear: newYearState.seenYear,
+            drawCount: newYearState.drawCount,
+            result: newYearState.result
+          };
+          localStorage.setItem(STORAGE_NEWYEAR_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // ストレージ制限時も安全に継続
+        }
+      }
+
+      function loadNewYearData(today) {
+        stopNewYearRaceAnim();
+        newYearState = {
+          year: today.year,
+          seenYear: null,
+          drawCount: 0,
+          result: null,
+          selectedHorse: null,
+          isDrawing: false,
+          raceAnimId: null,
+          raceTimerId: null,
+          pendingResult: null
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_NEWYEAR_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.year === today.year) {
+            newYearState.seenYear = Number.isInteger(parsed.seenYear) ? parsed.seenYear : null;
+            newYearState.drawCount = Number.isInteger(parsed.drawCount) ? parsed.drawCount : 0;
+            if (parsed.result && parsed.result.rank) {
+              newYearState.result = parsed.result;
+            }
+          }
+        } catch (err) {
+          // 破損データ時は初期化状態のまま進行
+        }
+      }
+
+      function getGradeBadgeClass(grade) {
+        if (grade === "J・GⅠ") return "grade-jg1";
+        if (grade === "GⅠ") return "grade-g1";
+        if (grade === "GⅡ") return "grade-g2";
+        return "grade-g3";
+      }
+
+      function pickLuckyGradedRace(today, drawCount) {
+        const seed = Math.abs(
+          today.year * 97 +
+          today.month * 31 +
+          today.day * 17 +
+          drawCount * 13
+        );
+        const picked = NEW_YEAR_GRADED_RACES[seed % NEW_YEAR_GRADED_RACES.length];
+        const mm = String(today.month).padStart(2, "0");
+        const dd = String(today.day).padStart(2, "0");
+        return {
+          name: picked.name,
+          grade: picked.grade,
+          season: picked.season,
+          course: picked.course,
+          dateLabel: `${today.year}/${mm}/${dd}`
+        };
+      }
+
+      function buildNewYearOmikujiResult(today, drawCount, horse, finishPlace) {
+        const picked = NEW_YEAR_OMIKUJI_POOL[Math.min(NEW_YEAR_OMIKUJI_POOL.length - 1, Math.max(0, finishPlace - 1))];
+        const luckyBet = BET_TYPES[Math.floor(Math.random() * BET_TYPES.length)];
+        const luckyJockey = NEW_YEAR_JOCKEYS[Math.floor(Math.random() * NEW_YEAR_JOCKEYS.length)];
+        const luckyRace = pickLuckyGradedRace(today, drawCount);
+
+        return {
+          year: today.year,
+          rank: picked.rank,
+          tag: picked.tag,
+          isKyo: Boolean(picked.isKyo),
+          isDaikyo: Boolean(picked.isDaikyo),
+          summary: picked.summary,
+          kimpai: picked.kimpai,
+          closer: picked.closer,
+          betName: luckyBet.name,
+          jockey: luckyJockey,
+          race: luckyRace,
+          horseNum: horse.num,
+          horseName: horse.name,
+          finishPlace
+        };
+      }
+
+      function renderNewYearHorsePicker() {
+        el.newYearHorseGrid.innerHTML = NEW_YEAR_RACE_HORSES.map((horse, idx) => {
+          const st = BRACKET_STYLES[horse.num] || BRACKET_STYLES[1];
+          const isSelected = newYearState.selectedHorse === horse.num;
+          const spanClass = idx === NEW_YEAR_RACE_HORSES.length - 1 ? "col-span-2" : "";
+          return `
+            <button
+              type="button"
+              data-ny-horse="${horse.num}"
+              class="newyear-horse-btn ${spanClass} ${isSelected ? "is-selected" : ""}"
+            >
+              <span class="newyear-num-dot" style="background:${st.bg};color:${st.text};border:1.5px solid ${st.border};">${horse.num}</span>
+              <span class="text-xs font-black truncate">${horse.name}</span>
+              ${isSelected ? '<span class="newyear-honmei-mark">◎</span>' : ""}
+            </button>
+          `;
+        }).join("");
+
+        const chosen = NEW_YEAR_RACE_HORSES.find((h) => h.num === newYearState.selectedHorse);
+        if (chosen) {
+          el.newYearDrawBtn.disabled = false;
+          el.newYearDrawBtn.textContent = `◎${chosen.num}番 ${chosen.name} で出走！`;
+        } else {
+          el.newYearDrawBtn.disabled = true;
+          el.newYearDrawBtn.textContent = "馬を1頭選んでください";
+        }
+      }
+
+      function selectNewYearHorse(horseNum) {
+        if (newYearState.isDrawing) return;
+        newYearState.selectedHorse = horseNum;
+        renderNewYearHorsePicker();
+      }
+
+      function stopNewYearRaceAnim() {
+        if (newYearState.raceAnimId !== null) {
+          cancelAnimationFrame(newYearState.raceAnimId);
+          newYearState.raceAnimId = null;
+        }
+        if (newYearState.raceTimerId !== null) {
+          clearTimeout(newYearState.raceTimerId);
+          newYearState.raceTimerId = null;
+        }
+        newYearState.isDrawing = false;
+      }
+
+      function completeNewYearRace() {
+        const result = newYearState.pendingResult;
+        stopNewYearRaceAnim();
+        newYearState.pendingResult = null;
+        if (!result) return;
+
+        newYearState.result = result;
+        saveNewYearData();
+        renderNewYearResult(result);
+        el.newYearIntroView.classList.add("hidden");
+        el.newYearRaceView.classList.add("hidden");
+        el.newYearResultView.classList.remove("hidden");
+      }
+
+      function calcHorseProgress(u, runner) {
+        if (u <= 0) return 0;
+        const base = u * (0.93 + 0.07 * u);
+        let styleOffset = 0;
+        if (runner.runStyle === "front") {
+          styleOffset = 0.15 * Math.sin(Math.PI * Math.pow(u, 0.7));
+        } else if (runner.runStyle === "stalker") {
+          styleOffset = 0.08 * Math.sin(Math.PI * u);
+        } else if (runner.runStyle === "closer") {
+          styleOffset = -0.08 * Math.sin(Math.PI * Math.pow(u, 0.85));
+        } else {
+          styleOffset = -0.14 * Math.sin(Math.PI * Math.pow(u, 0.74));
+        }
+        const wobble = runner.wobbleAmp * Math.sin(Math.PI * u) * Math.sin(u * Math.PI * runner.wobbleFreq + runner.wobblePhase);
+        const damper = 1 - Math.pow(u, 2.4);
+        return Math.max(0, Math.min(1, base + (styleOffset + wobble) * damper));
+      }
+
+      function startNewYearRace() {
+        if (newYearState.isDrawing) return;
+        const selectedObj = NEW_YEAR_RACE_HORSES.find((h) => h.num === newYearState.selectedHorse);
+        if (!selectedObj) return;
+
+        stopNewYearRaceAnim();
+        newYearState.isDrawing = true;
+        const today = getJstToday();
+
+        // 1〜7着を完全ランダムにシャッフル
+        const orderNums = NEW_YEAR_RACE_HORSES.map((h) => h.num);
+        for (let i = orderNums.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = orderNums[i];
+          orderNums[i] = orderNums[j];
+          orderNums[j] = tmp;
+        }
+        const selectedFinishPlace = orderNums.indexOf(selectedObj.num) + 1;
+        newYearState.pendingResult = buildNewYearOmikujiResult(today, newYearState.drawCount, selectedObj, selectedFinishPlace);
+
+        const finishTimes = [0.80, 0.832, 0.862, 0.89, 0.918, 0.946, 0.976];
+        const runners = NEW_YEAR_RACE_HORSES.map((horse) => {
+          const finishPlace = orderNums.indexOf(horse.num) + 1;
+          return {
+            num: horse.num,
+            name: horse.name,
+            runStyle: horse.runStyle,
+            isPlayer: horse.num === selectedObj.num,
+            finishPlace,
+            finishT: finishTimes[finishPlace - 1],
+            wobbleAmp: 0.04 + Math.random() * 0.06,
+            wobbleFreq: 1.8 + Math.random() * 1.4,
+            wobblePhase: Math.random() * Math.PI * 2,
+            finished: false,
+            trackEl: null,
+            runnerEl: null,
+            finishSlotEl: null
+          };
+        });
+
+        el.newYearTrackLanes.innerHTML = runners.map((r) => {
+          const st = BRACKET_STYLES[r.num] || BRACKET_STYLES[1];
+          return `
+            <div class="newyear-lane-row ${r.isPlayer ? "is-player-lane" : ""}">
+              <span class="newyear-num-dot" style="width:20px;height:20px;font-size:10px;border-radius:6px;background:${st.bg};color:${st.text};border:1.5px solid ${st.border};">${r.num}</span>
+              <div class="newyear-lane-track" data-ny-track="${r.num}">
+                <span class="newyear-runner is-galloping ${r.isPlayer ? "is-player" : ""}" data-ny-runner="${r.num}" style="background:${st.bg};color:${st.text};border:1.5px solid ${st.border};">
+                  <span class="newyear-runner-inner">${NEW_YEAR_HORSE_SVG}</span>
+                </span>
+              </div>
+              <span class="newyear-finish-slot" data-ny-finish="${r.num}"></span>
+            </div>
+          `;
+        }).join("");
+
+        runners.forEach((r) => {
+          r.trackEl = el.newYearTrackLanes.querySelector(`[data-ny-track="${r.num}"]`);
+          r.runnerEl = el.newYearTrackLanes.querySelector(`[data-ny-runner="${r.num}"]`);
+          r.finishSlotEl = el.newYearTrackLanes.querySelector(`[data-ny-finish="${r.num}"]`);
+        });
+
+        el.newYearIntroView.classList.add("hidden");
+        el.newYearResultView.classList.add("hidden");
+        el.newYearRaceView.classList.remove("hidden");
+        el.newYearCommentary.textContent = "ゲートが開いた！7頭一斉にスタート！";
+
+        const RACE_DURATION_MS = 4500;
+        const startTime = performance.now();
+        let lastPhase = "start";
+        let playerFinishedAnnounced = false;
+
+        function setCommentary(phaseKey, text) {
+          if (lastPhase === phaseKey) return;
+          lastPhase = phaseKey;
+          el.newYearCommentary.textContent = text;
+        }
+
+        function step(now) {
+          if (!newYearState.isDrawing) return;
+          const elapsed = now - startTime;
+          const t = Math.min(1.06, elapsed / RACE_DURATION_MS);
+
+          let leaderRunner = runners[0];
+          let leaderProgress = -1;
+
+          runners.forEach((r) => {
+            const trackW = Math.max(120, r.trackEl.clientWidth);
+            const runnerW = 28;
+            const startX = 2;
+            const goalX = Math.max(startX + 40, trackW - runnerW - 10);
+
+            let p;
+            if (t <= r.finishT) {
+              p = calcHorseProgress(t / r.finishT, r);
+            } else {
+              const over = Math.min(1, (t - r.finishT) / 0.12);
+              p = 1 + 0.065 * (1 - Math.pow(1 - over, 2));
+              if (!r.finished) {
+                r.finished = true;
+                r.runnerEl.classList.remove("is-galloping");
+                const isFirst = r.finishPlace === 1;
+                r.finishSlotEl.innerHTML = `<span class="newyear-finish-pill ${isFirst ? "is-first" : ""} ${r.isPlayer ? "is-player-done" : ""}">${r.finishPlace}着</span>`;
+              }
+            }
+
+            if (p > leaderProgress) {
+              leaderProgress = p;
+              leaderRunner = r;
+            }
+
+            const x = startX + (goalX - startX) * p;
+            r.runnerEl.style.transform = `translate3d(${x.toFixed(1)}px, -50%, 0)`;
+          });
+
+          const playerRunner = runners.find((r) => r.isPlayer);
+          if (playerRunner && playerRunner.finished && !playerFinishedAnnounced) {
+            playerFinishedAnnounced = true;
+            if (playerRunner.finishPlace === 1) {
+              setCommentary("player_done", `ゴールイン！！◎${playerRunner.name} 堂々の1着！`);
+            } else if (playerRunner.finishPlace <= 3) {
+              setCommentary("player_done", `ゴール！◎${playerRunner.name} ${playerRunner.finishPlace}着で好走！`);
+            } else if (playerRunner.finishPlace === 7) {
+              setCommentary("player_done", `ゴール！◎${playerRunner.name} まさかの最下位7着…！`);
+            } else {
+              setCommentary("player_done", `ゴール！◎${playerRunner.name} ${playerRunner.finishPlace}着で入線！`);
+            }
+          } else if (!playerFinishedAnnounced) {
+            if (t >= 0.66) {
+              setCommentary("stretch", `直線勝負！◎${playerRunner.name} 伸びてくるか！？`);
+            } else if (t >= 0.40) {
+              setCommentary("corner", `4コーナーをカーブ！先頭は${leaderRunner.num}番 ${leaderRunner.name}！`);
+            } else if (t >= 0.16) {
+              setCommentary("early", `先行争い！ハナを切ったのは${leaderRunner.num}番！`);
+            }
+          }
+
+          if (elapsed < RACE_DURATION_MS + 180) {
+            newYearState.raceAnimId = requestAnimationFrame(step);
+          } else {
+            newYearState.raceAnimId = null;
+            newYearState.raceTimerId = setTimeout(completeNewYearRace, 850);
+          }
+        }
+
+        newYearState.raceAnimId = requestAnimationFrame(step);
+      }
+
+      function renderNewYearResult(res) {
+        if (!res) return;
+        const race = res.race && res.race.name
+          ? res.race
+          : pickLuckyGradedRace(getJstToday(), newYearState.drawCount);
+
+        if (res.horseNum && res.horseName && res.finishPlace) {
+          el.newYearFinishBadge.textContent = `◎${res.horseNum}番 ${res.horseName} ｜ ${res.finishPlace}着 / 7頭`;
+          el.newYearFinishBadgeWrap.classList.remove("hidden");
+        } else {
+          el.newYearFinishBadgeWrap.classList.add("hidden");
+        }
+
+        el.newYearRankStamp.classList.toggle("is-kyo", Boolean(res.isKyo) && !res.isDaikyo);
+        el.newYearRankStamp.classList.toggle("is-daikyo", Boolean(res.isDaikyo));
+        el.newYearRankTag.textContent = res.tag;
+        el.newYearRankMain.textContent = res.rank;
+        el.newYearSummary.textContent = res.summary;
+        el.newYearKimpai.textContent = res.kimpai;
+        el.newYearBetType.textContent = res.betName;
+        el.newYearJockey.textContent = res.jockey;
+        el.newYearCloser.textContent = res.closer;
+
+        el.newYearRaceDateNote.textContent = `${race.dateLabel} 占い`;
+        el.newYearRaceGrade.textContent = race.grade;
+        el.newYearRaceGrade.className = `newyear-grade-badge ${getGradeBadgeClass(race.grade)}`;
+        el.newYearRaceName.textContent = race.name;
+        el.newYearRaceInfo.textContent = `${race.season}・${race.course}`;
+
+        el.newYearCopyBtn.textContent = "結果をコピー";
+      }
+
+      function openNewYearModal() {
+        stopNewYearRaceAnim();
+        const today = getJstToday();
+        el.newYearTitleYear.textContent = String(today.year);
+        el.newYearSubtitle.textContent = `HAPPY NEW YEAR・${getJapaneseZodiacYear(today.year)}年`;
+
+        if (newYearState.result) {
+          renderNewYearResult(newYearState.result);
+          el.newYearIntroView.classList.add("hidden");
+          el.newYearRaceView.classList.add("hidden");
+          el.newYearResultView.classList.remove("hidden");
+        } else {
+          renderNewYearHorsePicker();
+          el.newYearRaceView.classList.add("hidden");
+          el.newYearResultView.classList.add("hidden");
+          el.newYearIntroView.classList.remove("hidden");
+        }
+
+        el.newYearModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeNewYearModal() {
+        stopNewYearRaceAnim();
+        const today = getJstToday();
+        if (today.month === 1) {
+          newYearState.seenYear = today.year;
+          saveNewYearData();
+        }
+        el.newYearModal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function resetToNewYearHorsePicker() {
+        stopNewYearRaceAnim();
+        newYearState.drawCount += 1;
+        newYearState.selectedHorse = null;
+        renderNewYearHorsePicker();
+        el.newYearResultView.classList.add("hidden");
+        el.newYearRaceView.classList.add("hidden");
+        el.newYearIntroView.classList.remove("hidden");
+      }
+
+      function copyNewYearResult() {
+        const res = newYearState.result;
+        if (!res) return;
+        const race = res.race && res.race.name
+          ? res.race
+          : pickLuckyGradedRace(getJstToday(), newYearState.drawCount);
+        const lines = [
+          `🎍 ${res.year}年 新年競馬おみくじ 🎍`,
+          `【${res.rank}】${res.tag}`
+        ];
+        if (res.horseNum && res.horseName && res.finishPlace) {
+          lines.push(`出走馬：◎${res.horseNum}番 ${res.horseName}（${res.finishPlace}着 / 7頭）`);
+        }
+        lines.push(
+          res.summary,
+          `・金杯運：${res.kimpai}`,
+          `・推し券種：${res.betName}`,
+          `・ラッキー騎手：${res.jockey}`,
+          `・勝負重賞：${race.name}（${race.grade}） ${race.season}・${race.course}`,
+          res.closer
+        );
+        if (copyRawText(lines.join("\n"))) {
+          el.newYearCopyBtn.textContent = "コピー完了！";
+          clearTimeout(copyNewYearResult._timer);
+          copyNewYearResult._timer = setTimeout(() => {
+            el.newYearCopyBtn.textContent = "結果をコピー";
+          }, 1800);
+        }
+      }
+
+      function initNewYearFeature() {
+        const today = getJstToday();
+        // 1月以外はボタン・自動モーダルともに非表示
+        if (today.month !== 1) {
+          el.newYearHeaderBtn.classList.add("hidden");
+          return;
+        }
+        loadNewYearData(today);
+        el.newYearHeaderBtn.classList.remove("hidden");
+
+        // 自動表示はその年の初回1回のみ（閉じると seenYear が保存される）
+        if (newYearState.seenYear !== today.year) {
+          openNewYearModal();
+        }
+      }
+
       // ================= イベント登録 =================
       function bindEvents() {
-        // Proモード / 通常モード切替
         el.proToggleBtn.addEventListener("click", () => {
           state.proMode = !state.proMode;
           updateProThemeUI();
           saveState();
         });
 
-        // 出走頭数の − / ＋ / スライダー / クイック選択
         el.horseDecBtn.addEventListener("click", () => {
           if (state.horseCount > 5) {
             state.horseCount -= 1;
@@ -3007,7 +3999,6 @@
           });
         });
 
-        // Pro限定レース条件4プルダウン
         el.venueSelect.addEventListener("change", (e) => {
           state.proCond.venue = e.target.value;
           updateCourseBiasUI();
@@ -3032,7 +4023,6 @@
           saveState();
         });
 
-        // 生成モード切替タブ
         document.querySelectorAll(".mode-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const nextMode = btn.getAttribute("data-mode");
@@ -3043,7 +4033,6 @@
           });
         });
 
-        // ラッキー固定の馬番トグル＆クリア
         el.fixedHorsesGrid.addEventListener("click", (e) => {
           const target = e.target.closest("[data-fixed-horse]");
           if (!target) return;
@@ -3064,7 +4053,6 @@
           saveState();
         });
 
-        // 生年月日8桁入力（yyyy/mm/dd自動整形）＆クリアボタン
         el.birthdayInput.addEventListener("input", (e) => {
           const formatted = formatBirthdayDigits(e.target.value);
           if (e.target.value !== formatted) {
@@ -3083,7 +4071,6 @@
           el.birthdayInput.focus();
         });
 
-        // 券種の点数 － / ＋（イベント委譲）
         el.betCardsContainer.addEventListener("click", (e) => {
           const decBtn = e.target.closest("[data-bet-dec]");
           if (decBtn) {
@@ -3107,7 +4094,6 @@
           }
         });
 
-        // 緑丸「＋」ボタン＆消した券種のプルダウン復活
         el.restorePlusBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           el.restoreDropdown.classList.toggle("hidden");
@@ -3125,7 +4111,6 @@
           }
         });
 
-        // 初期設定に戻す（全7券種復活＆点数リセット。生年月日と通算記録は維持）
         el.resetQuantitiesBtn.addEventListener("click", () => {
           BET_TYPES.forEach((bt) => {
             state.quantities[bt.id] = 0;
@@ -3137,10 +4122,8 @@
           saveState();
         });
 
-        // Good Luck 生成ボタン
         el.generateBtn.addEventListener("click", generateTickets);
 
-        // 買い目行タップでの控えめチェック切替
         el.ticketsList.addEventListener("click", (e) => {
           const row = e.target.closest("[data-ticket-idx]");
           if (!row) return;
@@ -3152,7 +4135,6 @@
           }
         });
 
-        // メモをコピー ＆ コピーして即PATを開く
         el.copyMemoBtn.addEventListener("click", () => {
           copyMemoToClipboard();
         });
@@ -3161,13 +4143,39 @@
           copyMemoToClipboard();
           window.open("https://www.ipat.jra.go.jp/", "_blank", "noopener,noreferrer");
         });
+
+        // 1月限定：新年競馬おみくじイベント
+        el.newYearHeaderBtn.addEventListener("click", openNewYearModal);
+        el.newYearCloseBtn.addEventListener("click", closeNewYearModal);
+        el.newYearSkipBtn.addEventListener("click", closeNewYearModal);
+        el.newYearDoneBtn.addEventListener("click", closeNewYearModal);
+        el.newYearHorseGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ny-horse]");
+          if (!btn) return;
+          selectNewYearHorse(Number(btn.getAttribute("data-ny-horse")));
+        });
+        el.newYearDrawBtn.addEventListener("click", startNewYearRace);
+        el.newYearSkipRaceBtn.addEventListener("click", completeNewYearRace);
+        el.newYearRedrawBtn.addEventListener("click", resetToNewYearHorsePicker);
+        el.newYearCopyBtn.addEventListener("click", copyNewYearResult);
+
+        el.newYearModal.addEventListener("click", (e) => {
+          if (e.target === el.newYearModal) {
+            closeNewYearModal();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !el.newYearModal.classList.contains("hidden")) {
+            closeNewYearModal();
+          }
+        });
       }
 
-      // ================= 初期化 =================
+      // ================= 初期化（単一エントリ） =================
       function init() {
         loadFromStorage();
 
-        // 保存されていたPro条件・生年月日をフォームに反映
         el.venueSelect.value = state.proCond.venue;
         el.surfaceSelect.value = state.proCond.surface;
         el.distanceSelect.value = String(state.proCond.distance);
@@ -3181,6 +4189,7 @@
         updateFortuneUI();
         renderTicketsUI();
         bindEvents();
+        initNewYearFeature();
       }
 
       window.addEventListener("DOMContentLoaded", init);
